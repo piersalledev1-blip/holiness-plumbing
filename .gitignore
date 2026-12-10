@@ -1,0 +1,23 @@
+# Local backups and recovery copies
+backups/
+*.backup*
+
+# Hosting-specific configuration and credentials
+.env
+.env.*
+!.env.example
+.user.ini
+php.ini
+
+# OS/editor artifacts
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Git and dependency/build output
+.git/
+node_modules/
+dist/
+build/
