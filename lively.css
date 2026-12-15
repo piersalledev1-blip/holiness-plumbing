@@ -64,11 +64,11 @@ figure:hover img {
 .hero-slideshow img:nth-child(2) { animation-delay: 6s; }
 .hero-slideshow img:nth-child(3) { animation-delay: 12s; }
 @keyframes heroCrossfade {
-    0%   { opacity: 0; transform: scale(1.02); }
+    0%   { opacity: 0; transform: scale(1); }
     8%   { opacity: 1; }
-    33%  { opacity: 1; transform: scale(1.1); }
-    45%  { opacity: 0; transform: scale(1.12); }
-    100% { opacity: 0; transform: scale(1.12); }
+    33%  { opacity: 1; transform: scale(1.06); }
+    45%  { opacity: 0; transform: scale(1.07); }
+    100% { opacity: 0; transform: scale(1.07); }
 }
 .hero-section::before {
     content: ""; position: absolute; inset: 0; z-index: -1;
@@ -84,70 +84,76 @@ figure:hover img {
 }
 .hero-section .hero-social-proof { color: #fff; opacity: .9; }
 
-/* Floating WhatsApp button — modern pill at the edge */
+/* Floating WhatsApp button — matches codewithemmy.com pattern:
+   dark navy pill with green icon + "WhatsApp" label on desktop,
+   dark circle (icon only, green dot) on mobile. */
 .wa-float {
     position: fixed;
-    right: 18px;
-    bottom: 18px;
+    right: 20px;
+    bottom: 20px;
     z-index: 1200;
-    display: inline-flex;
+    display: flex;
     align-items: center;
-    gap: 0;
-    max-width: 60px;
-    padding: 14px;
-    border-radius: 999px;
-    background: linear-gradient(135deg, #2be07a 0%, #1eb85c 45%, #128c7e 100%);
-    color: #fff;
-    text-decoration: none;
-    box-shadow: 0 10px 28px rgba(18,140,126,.45), 0 2px 8px rgba(0,0,0,.25);
-    overflow: hidden;
-    opacity: 0;
-    transform: translateY(24px) scale(.85);
-    transition: opacity .45s ease, transform .45s cubic-bezier(.34,1.56,.64,1),
-                max-width .4s ease, gap .4s ease, padding .4s ease;
-    pointer-events: none;
-}
-.wa-float.show {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-    pointer-events: auto;
-}
-.wa-float:hover, .wa-float:focus-visible {
-    max-width: 240px;
+    justify-content: center;
     gap: 10px;
-    padding: 14px 22px 14px 16px;
-    transform: translateY(-3px) scale(1.03);
-}
-.wa-float::after {
-    content: "";
-    position: absolute; inset: 0;
-    border-radius: inherit;
-    box-shadow: 0 0 0 0 rgba(37,211,102,.55);
-    animation: waPulse 2.2s ease-out infinite;
+    width: 48px;
+    height: 48px;
+    border-radius: 999px;
+    background: #051A24;
+    border: 1px solid rgba(255,255,255,.12);
+    color: #fff;
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: -.2px;
+    text-decoration: none;
+    box-shadow: 0 8px 28px rgba(5,26,36,.28);
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity .4s ease, transform .3s ease, background-color .3s ease;
     pointer-events: none;
 }
-@keyframes waPulse {
-    0%   { box-shadow: 0 0 0 0 rgba(37,211,102,.55); }
-    70%  { box-shadow: 0 0 0 18px rgba(37,211,102,0); }
-    100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); }
+.wa-float.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
+.wa-float:hover { transform: translateY(-2px); background: #0D212C; }
+.wa-float:active { transform: scale(.95); }
+.wa-float-icon { position: relative; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; }
+.wa-float-icon svg { width: 20px; height: 20px; color: #25D366; transition: transform .3s ease; }
+.wa-float:hover .wa-float-icon svg { transform: scale(1.1); }
+.wa-float-dot {
+    position: absolute; top: -2px; right: -2px;
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #25D366; box-shadow: 0 0 0 2px #051A24;
 }
-.wa-float-icon { display: inline-flex; flex: 0 0 auto; filter: drop-shadow(0 1px 2px rgba(0,0,0,.2)); }
-.wa-float-label {
-    white-space: nowrap;
-    font-family: "Inter", sans-serif;
-    font-size: 15px; font-weight: 600; letter-spacing: .2px;
-    opacity: 0; transform: translateX(6px);
-    transition: opacity .3s ease .05s, transform .3s ease .05s;
+.wa-float-label { display: none; }
+@media (min-width: 641px) {
+    .wa-float { width: auto; height: auto; padding: 10px 16px 10px 14px; }
+    .wa-float-icon svg { width: 18px; height: 18px; }
+    .wa-float-label { display: inline; }
+    .wa-float-dot { display: none; }
 }
-.wa-float:hover .wa-float-label,
-.wa-float:focus-visible .wa-float-label {
-    opacity: 1; transform: translateX(0);
+
+/* Homepage image fit — most project photos are portrait, so cards use a
+   portrait ratio and focal point near the top instead of cropping the
+   subject out of a landscape frame. */
+.work-image-button { aspect-ratio: 3 / 4; }
+.work-image-button img { object-position: center 28%; }
+.service-image { aspect-ratio: 4 / 5; }
+.service-card-biodigester .service-image { aspect-ratio: 4 / 3; }
+.service-image img { object-position: center 30%; }
+@media (max-width: 700px) {
+    .work-image-button { aspect-ratio: 4 / 3; }
+    .service-image { aspect-ratio: 4 / 3; }
+    .service-card-biodigester .service-image { aspect-ratio: 4 / 3; }
 }
-@media (max-width: 640px) {
-    .wa-float { right: 14px; bottom: 14px; }
-    /* On phones keep the label visible — it's the main CTA */
-    .wa-float { max-width: 230px; gap: 10px; padding: 13px 20px 13px 15px; }
-    .wa-float-label { opacity: 1; transform: none; }
+
+/* Hero buttons as pills (inspired by codewithemmy.com CTAs) */
+.hero-btn { border-radius: 999px; }
+.hero-btn-primary::after {
+    content: "\2197";
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 22px; height: 22px; margin-left: 10px;
+    border-radius: 50%; background: rgba(255,255,255,.92); color: #0A1931;
+    font-size: 12px; line-height: 1; vertical-align: middle;
 }
 
 ::selection { background: #128c7e; color: #fff; }
@@ -157,6 +163,5 @@ figure:hover img {
     .reveal { opacity: 1; transform: none; transition: none; }
     .hero-slideshow img { animation: none; opacity: 0; }
     .hero-slideshow img:first-child { opacity: 1; }
-    .wa-float::after { animation: none; }
     .wa-float { transition: opacity .2s ease; }
 }
