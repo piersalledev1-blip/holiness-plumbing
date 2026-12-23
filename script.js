@@ -714,7 +714,7 @@ document.addEventListener(
 
         const videos =
             document.querySelectorAll(
-                ".hps-video-player video"
+                ".lazy-video video"
             );
 
         if (!videos.length) {

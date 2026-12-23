@@ -528,3 +528,55 @@
 .legal-contact-link:hover {
     color: #f5c93b;
 }
+
+.sp-video-block {
+    background: #fafaf8;
+}
+
+.sp-video-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+    gap: 54px;
+    align-items: center;
+}
+
+.sp-video-player {
+    width: 100%;
+    max-width: 300px;
+    margin: 0 auto;
+    padding: 7px;
+    background: #07152d;
+    border: 1px solid rgba(201, 162, 39, 0.55);
+    border-radius: 26px;
+    box-shadow: 0 22px 50px rgba(7, 21, 45, 0.22);
+}
+
+.sp-video-player video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 480 / 848;
+    object-fit: cover;
+    border-radius: 19px;
+    background: #000000;
+}
+
+.sp-video-copy h2 {
+    margin-bottom: 16px;
+}
+
+.sp-video-copy p {
+    margin-bottom: 14px;
+}
+
+@media (max-width: 760px) {
+
+    .sp-video-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .sp-video-player {
+        max-width: 280px;
+    }
+}
