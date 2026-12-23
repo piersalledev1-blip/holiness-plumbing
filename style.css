@@ -3060,6 +3060,8 @@ a {
 .review-avatar.av-blue { background: #1a73e8; }
 .review-avatar.av-red { background: #d93025; }
 .review-avatar.av-green { background: #188038; }
+.review-avatar.av-yellow { background: #f9ab00; color: #202124; }
+.review-avatar.av-teal { background: #00796b; }
 .review-avatar.av-navy { background: #14213d; }
 
 .review-name {
