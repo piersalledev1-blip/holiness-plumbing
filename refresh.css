@@ -2508,3 +2508,119 @@ body {
         transform: none !important;
     }
 }
+
+
+/* =========================================================
+   SHARED SITE WIDTH — align header, page content and footer
+   to one centered 1250px content grid on every page.
+========================================================= */
+:root {
+    --site-content-max: 1250px;
+    --site-page-gutter: clamp(20px, 4.6vw, 64px);
+}
+
+.site-header {
+    padding-left: max(var(--site-page-gutter), calc((100vw - var(--site-content-max)) / 2));
+    padding-right: max(var(--site-page-gutter), calc((100vw - var(--site-content-max)) / 2));
+}
+
+.footer-inner,
+.footer-bottom-inner {
+    width: min(var(--site-content-max), calc(100% - (2 * var(--site-page-gutter))));
+    max-width: var(--site-content-max);
+    padding-left: 0;
+    padding-right: 0;
+}
+
+/* Keep common section content on the same left/right alignment rails. */
+.work-container,
+.services-container,
+.location-container,
+.hps-trust-container,
+.gallery-container,
+.process-inner,
+.materials-inner,
+.faq-inner,
+.explore-inner,
+.svc-container,
+.sp-container,
+.contact-hero-inner,
+.contact-cta-inner,
+.final-cta-container,
+.work-section-dark .work-container {
+    width: min(var(--site-content-max), calc(100% - (2 * var(--site-page-gutter))));
+    max-width: var(--site-content-max);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Sections with their own horizontal padding must not add a second gutter. */
+.process-section,
+.materials-section,
+.faq-section,
+.explore-section,
+.contact-hero,
+.contact-cta-band,
+.sp-hero,
+.svc-hero,
+.gallery-projects,
+.work-section,
+.services-section,
+.location-section,
+.testimonials-section,
+.hps-trust-section,
+.about-section,
+.site-footer,
+.work-section-dark {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+@media (max-width: 960px) {
+    /* Retain compact, touch-friendly mobile/tablet gutters. */
+    .site-header {
+        padding-left: var(--site-page-gutter);
+        padding-right: var(--site-page-gutter);
+    }
+
+    .footer-inner,
+    .footer-bottom-inner,
+    .work-container,
+    .services-container,
+    .location-container,
+    .hps-trust-container,
+    .gallery-container,
+    .process-inner,
+    .materials-inner,
+    .faq-inner,
+    .explore-inner,
+    .svc-container,
+    .sp-container,
+    .contact-hero-inner,
+    .contact-cta-inner,
+    .final-cta-container,
+    .work-section-dark .work-container {
+        width: calc(100% - (2 * var(--site-page-gutter)));
+    }
+
+    .process-section,
+    .materials-section,
+    .faq-section,
+    .explore-section,
+    .contact-hero,
+    .contact-cta-band,
+    .sp-hero,
+    .svc-hero,
+    .gallery-projects,
+    .work-section,
+    .services-section,
+    .location-section,
+    .testimonials-section,
+    .hps-trust-section,
+    .about-section,
+    .site-footer,
+    .work-section-dark {
+        padding-left: 0;
+        padding-right: 0;
+    }
+}

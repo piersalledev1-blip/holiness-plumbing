@@ -109,6 +109,11 @@
         /* Preview frames are used only as visual steps in the filmstrip. */
         if (new URLSearchParams(location.search).has("hp-transition-preview")) return;
 
+        /* The filmstrip is a desktop-only navigation treatment. Mobile
+           uses the browser's normal, immediate page navigation. */
+        var desktopTransitions = window.matchMedia("(min-width: 961px)");
+        if (!desktopTransitions.matches) return;
+
         var transitionRunning = false;
         var stepDuration = reduceMotion ? 0 : 280;
 
@@ -195,6 +200,7 @@
         }
 
         document.addEventListener("click", function (event) {
+            if (!desktopTransitions.matches) return;
             if (event.defaultPrevented || event.button !== 0) return;
             if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
             if (transitionRunning) {
