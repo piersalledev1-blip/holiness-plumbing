@@ -68,10 +68,79 @@
     launcher.setAttribute("aria-expanded", "false");
     launcher.focus();
   }
+  function appendInline(parent, text) {
+    // Render a small, safe Markdown subset using DOM text nodes only.
+    const tokenPattern = /(\[[^\]]+\]\(https?:\/\/[^\s)]+\)|\*\*[^*]+\*\*|__[^_]+__|\*[^*\n]+\*|_[^_\n]+_|`[^`]+`)/g;
+    let cursor = 0;
+    for (const match of text.matchAll(tokenPattern)) {
+      if (match.index > cursor) parent.append(document.createTextNode(text.slice(cursor, match.index)));
+      const token = match[0];
+      let element;
+      const link = token.match(/^\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)$/);
+      if (link) {
+        element = document.createElement("a");
+        element.textContent = link[1];
+        try {
+          const url = new URL(link[2]);
+          if (url.protocol === "https:" || url.protocol === "http:") {
+            element.href = url.href;
+            element.target = "_blank";
+            element.rel = "noopener noreferrer";
+          } else element = document.createTextNode(link[1]);
+        } catch { element = document.createTextNode(link[1]); }
+      } else if (token.startsWith("**") || token.startsWith("__")) {
+        element = document.createElement("strong");
+        element.textContent = token.slice(2, -2);
+      } else if (token.startsWith("*") || token.startsWith("_")) {
+        element = document.createElement("em");
+        element.textContent = token.slice(1, -1);
+      } else {
+        element = document.createElement("code");
+        element.textContent = token.slice(1, -1);
+      }
+      parent.append(element);
+      cursor = match.index + token.length;
+    }
+    if (cursor < text.length) parent.append(document.createTextNode(text.slice(cursor)));
+  }
+
+  function renderAssistantText(node, text) {
+    const lines = String(text).replace(/\r\n?/g, "\n").split("\n");
+    let list = null;
+    let listType = null;
+    const flushList = () => { list = null; listType = null; };
+    for (const rawLine of lines) {
+      const line = rawLine.trim();
+      if (!line || /^[-*_]{3,}$/.test(line)) { flushList(); continue; }
+      const bullet = line.match(/^(?:[-*+]\s+)(.+)$/);
+      const numbered = line.match(/^\d+[.)]\s+(.+)$/);
+      if (bullet || numbered) {
+        const type = bullet ? "ul" : "ol";
+        if (!list || listType !== type) {
+          flushList();
+          list = document.createElement(type);
+          listType = type;
+          node.append(list);
+        }
+        const item = document.createElement("li");
+        appendInline(item, (bullet || numbered)[1]);
+        list.append(item);
+        continue;
+      }
+      flushList();
+      const heading = line.match(/^#{1,6}\s+(.+)$/);
+      const block = document.createElement(heading ? "strong" : "p");
+      if (heading) block.className = "hp-chat-subheading";
+      appendInline(block, (heading ? heading[1] : line).replace(/^>\s?/, ""));
+      node.append(block);
+    }
+  }
+
   function addMessage(role, text, extraClass = "") {
     const node = document.createElement("div");
     node.className = "hp-chat-message " + role + (extraClass ? " " + extraClass : "");
-    node.textContent = text;
+    if (role === "assistant") renderAssistantText(node, text);
+    else node.textContent = text;
     body.appendChild(node);
     body.scrollTop = body.scrollHeight;
     return node;

@@ -76,3 +76,13 @@
     min-height:380px;
   }
 }
+
+/* Readable assistant responses: paragraphs, lists and inline formatting. */
+.hp-chat-message.assistant p{margin:0 0 9px;line-height:1.7}
+.hp-chat-message.assistant p:last-child{margin-bottom:0}
+.hp-chat-message.assistant ul,.hp-chat-message.assistant ol{margin:5px 0 10px;padding-left:22px}
+.hp-chat-message.assistant li{padding-left:2px;margin:0 0 6px;line-height:1.65}
+.hp-chat-message.assistant strong{font-weight:800;color:#fff}
+.hp-chat-message.assistant em{font-style:italic}
+.hp-chat-message.assistant code{padding:1px 4px;border-radius:4px;background:rgba(255,255,255,.09);font:inherit}
+.hp-chat-message.assistant .hp-chat-subheading{display:block;margin:3px 0 8px;font-size:13px;line-height:1.5}
