@@ -160,16 +160,19 @@
     }
 
     /* -----------------------------------------------------
-       3. TESTIMONIALS — true infinite loop slider
+       3. TESTIMONIALS — one-direction seamless auto-slider
+          Always advances forward; cloned slides before/after
+          make the wrap invisible (infinite, no rewind).
+          Exactly one indicator dot per real review.
     ----------------------------------------------------- */
     function initTestimonials() {
         var slider = document.querySelector(".testimonial-slider");
         var track = document.getElementById("testimonial-track");
         var dotsWrap = document.getElementById("testimonial-dots");
-        var prevBtn = document.getElementById("testimonial-prev");
-        var nextBtn = document.getElementById("testimonial-next");
 
-        if (!slider || !track || !dotsWrap || !prevBtn || !nextBtn) return;
+        if (!slider || !track || !dotsWrap) return;
+        if (slider.getAttribute("data-slider-ready") === "true") return;
+        slider.setAttribute("data-slider-ready", "true");
 
         var originals = Array.prototype.slice.call(track.querySelectorAll(".testimonial-card"));
         if (!originals.length) return;
@@ -179,19 +182,16 @@
         var animating = false;
         var autoTimer = null;
         var settleTimer = null;
-        var isTouching = false;
         var autoplayDelay = 4500;
         var duration = reduceMotion ? 0 : 650;
 
         if (count === 1) {
             setTransform(0, false);
-            prevBtn.disabled = true;
-            nextBtn.disabled = true;
             return;
         }
 
         /* Build clones before and after so the track can keep moving
-           in either direction and silently reset when off-screen. */
+           forward and silently reset when off-screen. */
         var beforeFrag = document.createDocumentFragment();
         var afterFrag = document.createDocumentFragment();
 
@@ -210,16 +210,12 @@
         track.insertBefore(beforeFrag, track.firstChild);
         track.appendChild(afterFrag);
 
-        /* Dots only represent real reviews. */
-        originals.forEach(function (card, i) {
-            var dot = document.createElement("button");
+        /* Indicator dots: rebuild from scratch so there is always
+           exactly one dot per real review, never duplicates. */
+        dotsWrap.innerHTML = "";
+        originals.forEach(function () {
+            var dot = document.createElement("span");
             dot.className = "testimonial-dot";
-            dot.type = "button";
-            dot.setAttribute("aria-label", "Show review " + (i + 1) + " of " + count);
-            dot.addEventListener("click", function () {
-                goToReal(i);
-                restartTimer();
-            });
             dotsWrap.appendChild(dot);
         });
 
@@ -232,10 +228,7 @@
         function updateDots() {
             var current = realIndex();
             dotItems.forEach(function (dot, i) {
-                var active = i === current;
-                dot.classList.toggle("active", active);
-                if (active) dot.setAttribute("aria-current", "true");
-                else dot.removeAttribute("aria-current");
+                dot.classList.toggle("active", i === current);
             });
         }
 
@@ -262,47 +255,22 @@
                 if (index >= count * 2) {
                     index -= count;
                     setTransform(index, false);
-                } else if (index < count) {
-                    index += count;
-                    setTransform(index, false);
                 }
             }, duration + 40);
         }
 
-        function moveBy(delta) {
+        /* Forward-only step. */
+        function next() {
             if (animating) return;
             animating = true;
-            index += delta;
+            index += 1;
             setTransform(index, true);
             updateDots();
             settle();
         }
 
-        function goToReal(real) {
-            if (animating) return;
-            var current = ((index % count) + count) % count;
-            if (current === real) return;
-
-            /* Take the shorter way around the loop so dot navigation
-               never skims across several reviews in one jump. */
-            var diff = real - current;
-            if (diff > count / 2) diff -= count;
-            if (diff < -count / 2) diff += count;
-
-            animating = true;
-            index += diff;
-            setTransform(index, true);
-            updateDots();
-            settle();
-        }
-
-        function next() { moveBy(1); }
-        function prev() { moveBy(-1); }
-
-        /* Autoplay: a single self-rescheduling timer that keeps the slider
-           looping forever. It never stops on hover or keyboard focus — any
-           manual interaction simply restarts the countdown. It only waits
-           while the tab is hidden or the user is mid-touch. */
+        /* Self-rescheduling timer keeps the slider moving in the same
+           direction indefinitely, even after the tab regains focus. */
         function stopTimer() {
             window.clearTimeout(autoTimer);
             autoTimer = null;
@@ -312,7 +280,7 @@
             stopTimer();
             if (reduceMotion) return;
             autoTimer = window.setTimeout(function () {
-                if (document.hidden || isTouching) {
+                if (document.hidden) {
                     scheduleAutoplay();
                     return;
                 }
@@ -321,56 +289,8 @@
             }, autoplayDelay);
         }
 
-        function restartTimer() {
-            if (reduceMotion) return;
-            scheduleAutoplay();
-        }
-
-        nextBtn.addEventListener("click", function () { next(); restartTimer(); });
-        prevBtn.addEventListener("click", function () { prev(); restartTimer(); });
-
         document.addEventListener("visibilitychange", function () {
-            if (!document.hidden) restartTimer();
-        });
-
-        /* Touch swipe */
-        var touchStartX = null;
-        var touchStartY = null;
-        slider.addEventListener("touchstart", function (event) {
-            if (event.touches.length !== 1) return;
-            touchStartX = event.touches[0].clientX;
-            touchStartY = event.touches[0].clientY;
-            isTouching = true;
-            stopTimer();
-        }, { passive: true });
-
-        function endTouch(event) {
-            if (touchStartX === null) return;
-            var touch = event.changedTouches[0];
-            var dx = touch.clientX - touchStartX;
-            var dy = touch.clientY - touchStartY;
-            touchStartX = null;
-            touchStartY = null;
-            isTouching = false;
-            if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
-                if (dx < 0) next();
-                else prev();
-            }
-            restartTimer();
-        }
-
-        slider.addEventListener("touchend", endTouch, { passive: true });
-        slider.addEventListener("touchcancel", function () {
-            touchStartX = null;
-            touchStartY = null;
-            isTouching = false;
-            restartTimer();
-        }, { passive: true });
-
-        /* Keyboard arrows while focus is inside the slider */
-        slider.addEventListener("keydown", function (event) {
-            if (event.key === "ArrowRight") { event.preventDefault(); next(); restartTimer(); }
-            if (event.key === "ArrowLeft") { event.preventDefault(); prev(); restartTimer(); }
+            if (!document.hidden) scheduleAutoplay();
         });
 
         /* Jump track to first real slide without animation */

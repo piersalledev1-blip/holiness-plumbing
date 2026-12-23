@@ -1265,22 +1265,7 @@ body {
 .review-meta { font-size: 12.5px; color: #667085; }
 .review-name { color: #202124; }
 
-.testimonial-arrow {
-    width: 48px;
-    height: 48px;
-    border-color: rgba(10, 25, 49, 0.18);
-    color: var(--navy);
-    font-size: 17px;
-    transition: background-color 0.22s ease, border-color 0.22s ease, transform 0.22s var(--ease-out);
-}
-
-.testimonial-arrow:hover {
-    background: var(--gold);
-    border-color: var(--gold);
-    transform: translateY(-2px);
-}
-
-.testimonial-dot { background: rgba(10, 25, 49, 0.22); }
+.testimonial-dot { display: block; background: rgba(10, 25, 49, 0.22); cursor: default; pointer-events: none; }
 .testimonial-dot.active { background: var(--gold); }
 
 .testimonial-controls { margin-top: 26px; gap: 18px; }
