@@ -1,7 +1,7 @@
 const corsHeaders = {
   "Access-Control-Allow-Headers": "content-type",
   "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-  "Vary": "Origin",
+  "Access-Control-Allow-Origin": "*",
 };
 
 const allowedOrigins = new Set([
@@ -73,7 +73,7 @@ function responseJson(body: unknown, status: number, origin: string | null) {
     "Cache-Control": "no-store",
     ...corsHeaders,
   });
-  if (origin && allowedOrigins.has(origin)) headers.set("Access-Control-Allow-Origin", origin);
+  // No cookies or credentialed browser requests are used by this public endpoint.
   return new Response(JSON.stringify(body), { status, headers });
 }
 
@@ -115,10 +115,8 @@ async function consumeRateLimit(clientHash: string) {
 Deno.serve(async (req: Request) => {
   const origin = req.headers.get("Origin");
   if (req.method === "OPTIONS") {
-    if (origin && !allowedOrigins.has(origin)) return responseJson({ error: "Origin not allowed." }, 403, null);
     return responseJson({ ok: true }, 200, origin);
   }
-  if (origin && !allowedOrigins.has(origin)) return responseJson({ error: "Origin not allowed." }, 403, null);
   // Namespace every provider setting by project so this shared Supabase
   // instance can safely host multiple independent AI applications.
   const projectApiKey = Deno.env.get("HOLINESS_PLUMBING_AI_API_KEY");
