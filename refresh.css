@@ -2434,6 +2434,82 @@ body {
 
 
 /* =========================================================
+   PAGE TRANSITIONS — directional slide between pages
+   Mirrors the horizontal nav order: moving right pushes the
+   current page out left as the next follows in; moving left
+   reverses the filmstrip.
+========================================================= */
+
+@view-transition {
+    navigation: auto;
+}
+
+::view-transition-group(root) {
+    animation-duration: 520ms;
+    animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation-duration: 520ms;
+    animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
+    animation-fill-mode: both;
+    mix-blend-mode: normal;
+    z-index: 1;
+}
+
+html[data-page-transition="forward"]::view-transition-old(root) {
+    animation-name: hp-slide-out-left;
+    z-index: 1;
+}
+
+html[data-page-transition="forward"]::view-transition-new(root) {
+    animation-name: hp-slide-in-right;
+    z-index: 2;
+}
+
+html[data-page-transition="back"]::view-transition-old(root) {
+    animation-name: hp-slide-out-right;
+    z-index: 1;
+}
+
+html[data-page-transition="back"]::view-transition-new(root) {
+    animation-name: hp-slide-in-left;
+    z-index: 2;
+}
+
+@keyframes hp-slide-out-left {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(-100%, 0, 0); }
+}
+
+@keyframes hp-slide-in-right {
+    from { transform: translate3d(100%, 0, 0); }
+    to { transform: translate3d(0, 0, 0); }
+}
+
+@keyframes hp-slide-out-right {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(100%, 0, 0); }
+}
+
+@keyframes hp-slide-in-left {
+    from { transform: translate3d(-100%, 0, 0); }
+    to { transform: translate3d(0, 0, 0); }
+}
+
+@keyframes hp-fade-out {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+@keyframes hp-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+
+/* =========================================================
    REDUCED MOTION
 ========================================================= */
 
@@ -2444,4 +2520,17 @@ body {
     .testimonial-track { transition: none !important; }
     .nav-indicator { transition: none; }
     .btn-pill:hover, .hero-btn:hover, .header-cta:hover { transform: none; }
+
+    ::view-transition-group(root),
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+        animation-duration: 160ms !important;
+        animation-timing-function: ease !important;
+    }
+    html[data-page-transition]::view-transition-old(root) {
+        animation-name: hp-fade-out !important;
+    }
+    html[data-page-transition]::view-transition-new(root) {
+        animation-name: hp-fade-in !important;
+    }
 }

@@ -11,6 +11,164 @@
     var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     /* -----------------------------------------------------
+       0b. PAGE TRANSITIONS — directional slide between pages
+           Ranks follow the top nav, with service detail pages
+           ordered as listed on the Services page. Moving to a
+           page further right slides the filmstrip left; moving
+           back reverses it. Native cross-document View
+           Transitions handle the animation; browsers without
+           support simply navigate normally.
+    ----------------------------------------------------- */
+    var pageTransitionKey = "hp-page-transition";
+    var pageTransitionMaxAge = 20000;
+    var pageOrder = {
+        "index.html": 0,
+        "gallery.html": 1,
+        "services.html": 2,
+        "commercial-plumbing.html": 2.1,
+        "biodigester-installation.html": 2.2,
+        "water-tank-installation.html": 2.3,
+        "water-pump-installation.html": 2.4,
+        "drain-cleaning.html": 2.5,
+        "leak-detection-repair.html": 2.6,
+        "bathroom-renovation.html": 2.7,
+        "plumber-in-accra.html": 2.8,
+        "plumber-in-kumasi.html": 2.9,
+        "contact.html": 3,
+        "privacy-policy.html": 4,
+        "404.html": 5
+    };
+
+    function pageFileName(pathname) {
+        var file = (pathname || "/").split("/").pop() || "index.html";
+        return file.toLowerCase();
+    }
+
+    function pagePosition(pathname) {
+        var file = pageFileName(pathname);
+        return Object.prototype.hasOwnProperty.call(pageOrder, file) ? pageOrder[file] : 5;
+    }
+
+    function slideDirection(fromPath, toPath) {
+        return pagePosition(toPath) >= pagePosition(fromPath) ? "forward" : "back";
+    }
+
+    function samePagePath(a, b) {
+        var cleanA = (a || "").replace(/\/+$/, "") || "/";
+        var cleanB = (b || "").replace(/\/+$/, "") || "/";
+        return cleanA === cleanB || pageFileName(cleanA) === pageFileName(cleanB);
+    }
+
+    function savePageTransition(direction, toPath) {
+        try {
+            sessionStorage.setItem(pageTransitionKey, JSON.stringify({
+                dir: direction,
+                to: toPath,
+                at: Date.now()
+            }));
+        } catch (e) {}
+    }
+
+    function consumePageTransition() {
+        try {
+            var raw = sessionStorage.getItem(pageTransitionKey);
+            if (!raw) return "";
+            sessionStorage.removeItem(pageTransitionKey);
+            var data = JSON.parse(raw);
+            if (!data || (data.dir !== "forward" && data.dir !== "back")) return "";
+            if (Date.now() - data.at > pageTransitionMaxAge) return "";
+            if (data.to && !samePagePath(data.to, location.pathname)) return "";
+            return data.dir;
+        } catch (e) {
+            return "";
+        }
+    }
+
+    var pendingTransition = consumePageTransition();
+    if (pendingTransition) {
+        document.documentElement.setAttribute("data-page-transition", pendingTransition);
+    }
+
+    function initPageTransitions() {
+        document.addEventListener("click", function (event) {
+            if (event.defaultPrevented || event.button !== 0) return;
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+            var link = event.target && event.target.closest ? event.target.closest("a[href]") : null;
+            if (!link) return;
+            if (link.hasAttribute("download") || link.getAttribute("data-no-transition") === "true") return;
+            if (link.target && link.target.toLowerCase() !== "_self") return;
+
+            var rawHref = link.getAttribute("href") || "";
+            if (!rawHref || rawHref.charAt(0) === "#") return;
+
+            var url;
+            try {
+                url = new URL(link.href, location.href);
+            } catch (e) {
+                return;
+            }
+            if (url.origin !== location.origin) return;
+            if (url.protocol !== "http:" && url.protocol !== "https:") return;
+            if (samePagePath(url.pathname, location.pathname)) return;
+
+            var direction = slideDirection(location.pathname, url.pathname);
+            savePageTransition(direction, url.pathname);
+            document.documentElement.setAttribute("data-page-transition", direction);
+        }, false);
+
+        window.addEventListener("pageswap", function (event) {
+            if (!event.viewTransition) return;
+
+            var destination = "";
+            var direction = "";
+            var activation = event.activation;
+
+            if (activation && activation.entry && activation.entry.url) {
+                try {
+                    var toUrl = new URL(activation.entry.url);
+                    if (toUrl.origin === location.origin) {
+                        destination = toUrl.pathname;
+                        direction = slideDirection(location.pathname, destination);
+                    }
+                } catch (e) {}
+            }
+
+            if (!direction) {
+                try {
+                    var raw = sessionStorage.getItem(pageTransitionKey);
+                    if (raw) {
+                        var pending = JSON.parse(raw);
+                        if (pending && (pending.dir === "forward" || pending.dir === "back")) {
+                            direction = pending.dir;
+                            if (!destination && pending.to) destination = pending.to;
+                        }
+                    }
+                } catch (e) {}
+            }
+
+            if (!direction) direction = "forward";
+            savePageTransition(direction, destination || location.pathname);
+            document.documentElement.setAttribute("data-page-transition", direction);
+        });
+
+        window.addEventListener("pagereveal", function (event) {
+            if (!event.viewTransition) return;
+            /* On bfcache restores the script does not re-run, so try
+               the freshly saved direction first, then the load-time one. */
+            var direction = consumePageTransition() ||
+                pendingTransition ||
+                document.documentElement.getAttribute("data-page-transition");
+            if (direction) {
+                pendingTransition = direction;
+                document.documentElement.setAttribute("data-page-transition", direction);
+            }
+        });
+    }
+
+    initPageTransitions();
+
+    /* -----------------------------------------------------
        0. HEADER HEIGHT — exposed to CSS so full-height heroes
           always sit exactly one viewport tall below the header.
     ----------------------------------------------------- */
