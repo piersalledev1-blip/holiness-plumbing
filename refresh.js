@@ -106,83 +106,123 @@
     if (pendingTransition) applyPageTransition(pendingTransition);
 
     function initPageTransitions() {
+        /* Preview frames are used only as visual steps in the filmstrip. */
+        if (new URLSearchParams(location.search).has("hp-transition-preview")) return;
+
+        var transitionRunning = false;
+        var stepDuration = reduceMotion ? 0 : 280;
+
+        function waitForFrame(frame) {
+            return new Promise(function (resolve) {
+                var settled = false;
+                var timer = window.setTimeout(finish, 7000);
+                function finish() {
+                    if (settled) return;
+                    settled = true;
+                    window.clearTimeout(timer);
+                    resolve();
+                }
+                frame.addEventListener("load", finish, { once: true });
+                if (frame.contentDocument && frame.contentDocument.readyState === "complete") finish();
+            });
+        }
+
+        function makeFrame(pathname) {
+            var frame = document.createElement("iframe");
+            var frameUrl = new URL(pathname, location.href);
+            frameUrl.searchParams.set("hp-transition-preview", "1");
+            frame.setAttribute("title", "Page transition preview");
+            frame.setAttribute("aria-hidden", "true");
+            frame.tabIndex = -1;
+            frame.style.cssText = "display:block;flex:0 0 100vw;width:100vw;height:100%;border:0;margin:0;padding:0;pointer-events:none;background:#0A0C0E;";
+            frame.src = frameUrl.href;
+            return frame;
+        }
+
+        function waitForMovement(track) {
+            return new Promise(function (resolve) {
+                var settled = false;
+                var timer = window.setTimeout(finish, stepDuration + 180);
+                function finish() {
+                    if (settled) return;
+                    settled = true;
+                    window.clearTimeout(timer);
+                    track.removeEventListener("transitionend", onEnd);
+                    resolve();
+                }
+                function onEnd(event) {
+                    if (event.target === track && event.propertyName === "transform") finish();
+                }
+                track.addEventListener("transitionend", onEnd);
+                if (!stepDuration) finish();
+            });
+        }
+
+        async function runFilmstrip(fromPosition, toPosition, destinationUrl) {
+            if (transitionRunning) return;
+            transitionRunning = true;
+            var overlay = document.createElement("div");
+            overlay.setAttribute("aria-hidden", "true");
+            overlay.style.cssText = "position:fixed;inset:0;z-index:2147483647;overflow:hidden;background:#0A0C0E;pointer-events:none;";
+
+            var track = document.createElement("div");
+            track.style.cssText = "display:flex;width:max-content;height:100%;transform:translate3d(0,0,0);transition:transform " + stepDuration + "ms cubic-bezier(.22,.61,.36,1);will-change:transform;";
+            overlay.appendChild(track);
+            document.body.appendChild(overlay);
+
+            try {
+                var direction = toPosition > fromPosition ? 1 : -1;
+                var sourcePath = pageOrder[fromPosition];
+                var sourceFrame = makeFrame(sourcePath);
+                track.appendChild(sourceFrame);
+                await waitForFrame(sourceFrame);
+
+                var currentPosition = fromPosition;
+                while (currentPosition !== toPosition) {
+                    currentPosition += direction;
+                    var frame = makeFrame(pageOrder[currentPosition]);
+                    track.appendChild(frame);
+                    await waitForFrame(frame);
+                    await new Promise(function (resolve) { requestAnimationFrame(function () { requestAnimationFrame(resolve); }); });
+                    track.style.transform = "translate3d(-" + (Math.abs(currentPosition - fromPosition) * 100) + "vw,0,0)";
+                    await waitForMovement(track);
+                }
+            } catch (error) {
+                /* If a preview frame fails, continue with the real destination. */
+            }
+
+            window.location.assign(destinationUrl.href);
+        }
+
         document.addEventListener("click", function (event) {
             if (event.defaultPrevented || event.button !== 0) return;
             if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            if (transitionRunning) {
+                event.preventDefault();
+                return;
+            }
 
             var link = event.target && event.target.closest ? event.target.closest("a[href]") : null;
             if (!link) return;
             if (link.hasAttribute("download") || link.getAttribute("data-no-transition") === "true") return;
             if (link.target && link.target.toLowerCase() !== "_self") return;
 
-            var rawHref = link.getAttribute("href") || "";
-            if (!rawHref || rawHref.charAt(0) === "#") return;
-
             var url;
-            try {
-                url = new URL(link.href, location.href);
-            } catch (e) {
-                return;
-            }
-            if (url.origin !== location.origin) return;
-            if (url.protocol !== "http:" && url.protocol !== "https:") return;
+            try { url = new URL(link.href, location.href); } catch (error) { return; }
+            if (url.origin !== location.origin || (url.protocol !== "http:" && url.protocol !== "https:")) return;
             if (samePagePath(url.pathname, location.pathname)) return;
 
-            var direction = slideDirection(location.pathname, url.pathname);
-            var distance = pageDistance(location.pathname, url.pathname);
-            var transition = { dir: direction, distance: distance };
-            savePageTransition(direction, url.pathname, distance);
-            applyPageTransition(transition);
+            var fromPosition = pagePosition(location.pathname);
+            var toPosition = pagePosition(url.pathname);
+            if (fromPosition >= pageOrder.length || toPosition >= pageOrder.length) return;
+            event.preventDefault();
+
+            if (reduceMotion) {
+                window.location.assign(url.href);
+                return;
+            }
+            runFilmstrip(fromPosition, toPosition, url);
         }, false);
-
-        window.addEventListener("pageswap", function (event) {
-            if (!event.viewTransition) return;
-
-            var destination = "";
-            var direction = "";
-            var distance = 1;
-            var activation = event.activation;
-
-            if (activation && activation.entry && activation.entry.url) {
-                try {
-                    var toUrl = new URL(activation.entry.url);
-                    if (toUrl.origin === location.origin) {
-                        destination = toUrl.pathname;
-                        direction = slideDirection(location.pathname, destination);
-                        distance = pageDistance(location.pathname, destination);
-                    }
-                } catch (e) {}
-            }
-
-            if (!direction) {
-                try {
-                    var raw = sessionStorage.getItem(pageTransitionKey);
-                    if (raw) {
-                        var pending = JSON.parse(raw);
-                        if (pending && (pending.dir === "forward" || pending.dir === "back")) {
-                            direction = pending.dir;
-                            distance = Math.max(1, Number(pending.distance) || 1);
-                            if (!destination && pending.to) destination = pending.to;
-                        }
-                    }
-                } catch (e) {}
-            }
-
-            if (!direction) direction = "forward";
-            savePageTransition(direction, destination || location.pathname, distance);
-            applyPageTransition({ dir: direction, distance: distance });
-        });
-
-        window.addEventListener("pagereveal", function (event) {
-            if (!event.viewTransition) return;
-            /* On bfcache restores the script does not re-run, so try
-               the freshly saved direction first, then the load-time one. */
-            var transition = consumePageTransition() || pendingTransition;
-            if (transition) {
-                pendingTransition = transition;
-                applyPageTransition(transition);
-            }
-        });
     }
 
     initPageTransitions();
