@@ -177,10 +177,10 @@
         var count = originals.length;
         var index = count;
         var animating = false;
-        var timer = null;
+        var autoTimer = null;
         var settleTimer = null;
-        var isPaused = false;
-        var isVisible = true;
+        var isTouching = false;
+        var autoplayDelay = 4500;
         var duration = reduceMotion ? 0 : 650;
 
         if (count === 1) {
@@ -299,46 +299,38 @@
         function next() { moveBy(1); }
         function prev() { moveBy(-1); }
 
-        function startTimer() {
-            if (reduceMotion) return;
-            stopTimer();
-            timer = window.setInterval(function () {
-                if (!isPaused && isVisible && !document.hidden) next();
-            }, 5200);
+        /* Autoplay: a single self-rescheduling timer that keeps the slider
+           looping forever. It never stops on hover or keyboard focus — any
+           manual interaction simply restarts the countdown. It only waits
+           while the tab is hidden or the user is mid-touch. */
+        function stopTimer() {
+            window.clearTimeout(autoTimer);
+            autoTimer = null;
         }
 
-        function stopTimer() {
-            window.clearInterval(timer);
-            timer = null;
+        function scheduleAutoplay() {
+            stopTimer();
+            if (reduceMotion) return;
+            autoTimer = window.setTimeout(function () {
+                if (document.hidden || isTouching) {
+                    scheduleAutoplay();
+                    return;
+                }
+                next();
+                scheduleAutoplay();
+            }, autoplayDelay);
         }
 
         function restartTimer() {
             if (reduceMotion) return;
-            startTimer();
+            scheduleAutoplay();
         }
-
-        function pause() { isPaused = true; }
-        function resume() { isPaused = false; }
 
         nextBtn.addEventListener("click", function () { next(); restartTimer(); });
         prevBtn.addEventListener("click", function () { prev(); restartTimer(); });
 
-        dotItems.forEach(function (dot) {
-            dot.addEventListener("keydown", function (event) {
-                if (event.key === "ArrowRight") { event.preventDefault(); next(); restartTimer(); }
-                if (event.key === "ArrowLeft") { event.preventDefault(); prev(); restartTimer(); }
-            });
-        });
-
-        slider.addEventListener("mouseenter", pause);
-        slider.addEventListener("mouseleave", resume);
-        slider.addEventListener("focusin", pause);
-        slider.addEventListener("focusout", function (event) {
-            if (!slider.contains(event.relatedTarget)) resume();
-        });
-
         document.addEventListener("visibilitychange", function () {
-            isVisible = !document.hidden;
+            if (!document.hidden) restartTimer();
         });
 
         /* Touch swipe */
@@ -348,21 +340,31 @@
             if (event.touches.length !== 1) return;
             touchStartX = event.touches[0].clientX;
             touchStartY = event.touches[0].clientY;
-            pause();
+            isTouching = true;
+            stopTimer();
         }, { passive: true });
 
-        slider.addEventListener("touchend", function (event) {
+        function endTouch(event) {
             if (touchStartX === null) return;
             var touch = event.changedTouches[0];
             var dx = touch.clientX - touchStartX;
             var dy = touch.clientY - touchStartY;
             touchStartX = null;
             touchStartY = null;
+            isTouching = false;
             if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
                 if (dx < 0) next();
                 else prev();
             }
-            window.setTimeout(resume, 1200);
+            restartTimer();
+        }
+
+        slider.addEventListener("touchend", endTouch, { passive: true });
+        slider.addEventListener("touchcancel", function () {
+            touchStartX = null;
+            touchStartY = null;
+            isTouching = false;
+            restartTimer();
         }, { passive: true });
 
         /* Keyboard arrows while focus is inside the slider */
@@ -380,7 +382,7 @@
         track.style.transition = reduceMotion
             ? "none"
             : "transform 650ms cubic-bezier(0.22, 0.61, 0.36, 1)";
-        startTimer();
+        scheduleAutoplay();
     }
 
     /* -----------------------------------------------------
