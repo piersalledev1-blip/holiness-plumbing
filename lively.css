@@ -137,13 +137,8 @@ figure:hover img {
    subject out of a landscape frame. */
 .work-image-button { aspect-ratio: 3 / 4; }
 .work-image-button img { object-position: center 28%; }
-.service-image { aspect-ratio: 4 / 5; }
-.service-card-biodigester .service-image { aspect-ratio: 4 / 3; }
-.service-image img { object-position: center 30%; }
 @media (max-width: 700px) {
     .work-image-button { aspect-ratio: 4 / 3; }
-    .service-image { aspect-ratio: 4 / 3; }
-    .service-card-biodigester .service-image { aspect-ratio: 4 / 3; }
 }
 
 /* Hero buttons as pills (inspired by codewithemmy.com CTAs) */
