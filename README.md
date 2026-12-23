@@ -49,14 +49,23 @@ server-side AI endpoint is a Supabase Edge Function in
 The function uses an OpenAI-compatible Chat Completions endpoint. Configure
 these values in **Supabase Dashboard → Edge Functions → Secrets**:
 
-- `AI_API_KEY` — private provider API key (never put this in website files).
-- `AI_API_URL` — optional full chat-completions URL. Defaults to
-  `https://api.openai.com/v1/chat/completions`.
-- `AI_MODEL` — optional model name. Defaults to `gpt-4o-mini`.
+All provider secrets use the `HOLINESS_PLUMBING_` project prefix so this
+Supabase project can host multiple AI applications without variable-name
+collisions. Configure these exact names in **Supabase Dashboard → Edge
+Functions → Secrets**:
 
-For another OpenAI-compatible provider, set both `AI_API_URL` and
-`AI_MODEL` to that provider's documented values. The website contains no
-provider key. Supabase project reference: `qiaeyvqnychdqkpuweoi`.
+- `HOLINESS_PLUMBING_AI_API_KEY` — private provider API key (required; never
+  put this in website files).
+- `HOLINESS_PLUMBING_AI_API_URL` — optional full Chat Completions URL. Defaults
+  to `https://api.openai.com/v1/chat/completions`.
+- `HOLINESS_PLUMBING_AI_MODEL` — optional model name. Defaults to
+  `gpt-4o-mini`.
+
+For another OpenAI-compatible provider, set the URL and model using the same
+project-prefixed names. Other projects must use their own prefixes, for
+example `OTHER_PROJECT_AI_API_KEY`; do not reuse generic `AI_API_KEY` names.
+The website contains no provider key. Supabase project reference:
+`qiaeyvqnychdqkpuweoi`.
 
 The function requires the database rate-limit migration
 `consume_holiness_chat_limit`. It accepts requests only from the production

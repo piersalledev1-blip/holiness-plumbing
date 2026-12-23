@@ -91,11 +91,14 @@ Deno.serve(async (req: Request) => {
     return responseJson({ ok: true }, 200, origin);
   }
   if (origin && !allowedOrigins.has(origin)) return responseJson({ error: "Origin not allowed." }, 403, null);
-  if (req.method === "GET") return responseJson({ ok: true, service: "holiness-chat", configured: Boolean(Deno.env.get("AI_API_KEY")) }, 200, origin);
+  // Namespace every provider setting by project so this shared Supabase
+  // instance can safely host multiple independent AI applications.
+  const projectApiKey = Deno.env.get("HOLINESS_PLUMBING_AI_API_KEY");
+  if (req.method === "GET") return responseJson({ ok: true, service: "holiness-chat", project: "HOLINESS_PLUMBING", configured: Boolean(projectApiKey) }, 200, origin);
   if (req.method !== "POST") return responseJson({ error: "Method not allowed." }, 405, origin);
 
-  const apiKey = Deno.env.get("AI_API_KEY");
-  if (!apiKey) return responseJson({ error: "Assistant is not configured yet." }, 503, origin);
+  const apiKey = projectApiKey;
+  if (!apiKey) return responseJson({ error: "Holiness Plumbing AI is not configured yet." }, 503, origin);
 
   let body: { messages?: Array<{ role?: string; content?: string }> };
   try { body = await req.json(); } catch { return responseJson({ error: "Invalid JSON body." }, 400, origin); }
@@ -125,8 +128,8 @@ Deno.serve(async (req: Request) => {
     return responseJson({ error: "Chat service is temporarily unavailable." }, 503, origin);
   }
 
-  const apiUrl = Deno.env.get("AI_API_URL") ?? "https://api.openai.com/v1/chat/completions";
-  const model = Deno.env.get("AI_MODEL") ?? "gpt-4o-mini";
+  const apiUrl = Deno.env.get("HOLINESS_PLUMBING_AI_API_URL") ?? "https://api.openai.com/v1/chat/completions";
+  const model = Deno.env.get("HOLINESS_PLUMBING_AI_MODEL") ?? "gpt-4o-mini";
   let upstream: Response;
   try {
     upstream = await fetch(apiUrl, {
