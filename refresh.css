@@ -2538,3 +2538,68 @@ html[data-page-transition="back"]::view-transition-new(root) {
         animation-name: hp-fade-in !important;
     }
 }
+
+/* =========================================================
+   MOBILE DRAWER WHATSAPP MICRO-INTERACTION
+   The icon shifts aside as its label reveals on drawer open.
+========================================================= */
+.drawer-cta {
+    gap: 0;
+    overflow: hidden;
+    transition: gap 0.32s var(--ease-out), box-shadow 0.24s ease;
+}
+
+.drawer-cta-icon {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: 25px;
+    height: 25px;
+    transform: translateX(0);
+    transition: transform 0.36s var(--ease-spring);
+}
+
+.drawer-cta-icon svg {
+    display: block;
+    width: 22px;
+    height: 22px;
+    fill: currentColor;
+}
+
+.drawer-cta-label {
+    display: inline-block;
+    max-width: 0;
+    overflow: hidden;
+    opacity: 0;
+    white-space: nowrap;
+    transform: translateX(-7px);
+    transition:
+        max-width 0.34s var(--ease-out),
+        opacity 0.22s ease,
+        transform 0.34s var(--ease-out);
+}
+
+.mobile-drawer.open .drawer-cta {
+    gap: 10px;
+}
+
+.mobile-drawer.open .drawer-cta-icon {
+    transform: translateX(-3px);
+}
+
+.mobile-drawer.open .drawer-cta-label {
+    max-width: 110px;
+    opacity: 1;
+    transform: translateX(0);
+    transition-delay: 0.06s, 0.08s, 0.06s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .drawer-cta,
+    .drawer-cta-icon,
+    .drawer-cta-label {
+        transition: none !important;
+        transform: none !important;
+    }
+}
