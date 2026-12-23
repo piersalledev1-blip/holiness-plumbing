@@ -11,6 +11,32 @@
     var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     /* -----------------------------------------------------
+       0. HEADER HEIGHT — exposed to CSS so full-height heroes
+          always sit exactly one viewport tall below the header.
+    ----------------------------------------------------- */
+    function initHeaderHeight() {
+        var header = document.querySelector(".site-header");
+        if (!header) return;
+
+        function update() {
+            var h = header.getBoundingClientRect().height;
+            if (h > 0) {
+                document.documentElement.style.setProperty("--header-height", h + "px");
+            }
+        }
+
+        update();
+        window.addEventListener("load", update);
+        window.addEventListener("resize", update);
+        if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(update);
+        }
+        if ("ResizeObserver" in window) {
+            new ResizeObserver(update).observe(header);
+        }
+    }
+
+    /* -----------------------------------------------------
        1. NAVIGATION — sliding gold pill + active state
     ----------------------------------------------------- */
     function initNav() {
@@ -214,10 +240,19 @@
         }
 
         function setTransform(pos, animate) {
-            track.style.transition = animate && !reduceMotion
+            var canAnimate = animate && !reduceMotion;
+            track.style.transition = canAnimate
                 ? "transform 650ms cubic-bezier(0.22, 0.61, 0.36, 1)"
                 : "none";
             track.style.transform = "translate3d(" + (-pos * 100) + "%, 0, 0)";
+            if (!canAnimate) {
+                /* Commit the jump with transitions off, then re-arm the
+                   transition for the next animated step. */
+                void track.offsetWidth;
+                track.style.transition = reduceMotion
+                    ? "none"
+                    : "transform 650ms cubic-bezier(0.22, 0.61, 0.36, 1)";
+            }
         }
 
         function settle() {
@@ -245,10 +280,17 @@
 
         function goToReal(real) {
             if (animating) return;
-            var target = count + real;
-            if (target === index) return;
+            var current = ((index % count) + count) % count;
+            if (current === real) return;
+
+            /* Take the shorter way around the loop so dot navigation
+               never skims across several reviews in one jump. */
+            var diff = real - current;
+            if (diff > count / 2) diff -= count;
+            if (diff < -count / 2) diff += count;
+
             animating = true;
-            index = target;
+            index += diff;
             setTransform(index, true);
             updateDots();
             settle();
@@ -421,6 +463,7 @@
     }
 
     function init() {
+        initHeaderHeight();
         initNav();
         initMobileNavActive();
         initTestimonials();
