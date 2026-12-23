@@ -21,23 +21,25 @@
     ----------------------------------------------------- */
     var pageTransitionKey = "hp-page-transition";
     var pageTransitionMaxAge = 20000;
-    var pageOrder = {
-        "index.html": 0,
-        "gallery.html": 1,
-        "services.html": 2,
-        "commercial-plumbing.html": 2.1,
-        "biodigester-installation.html": 2.2,
-        "water-tank-installation.html": 2.3,
-        "water-pump-installation.html": 2.4,
-        "drain-cleaning.html": 2.5,
-        "leak-detection-repair.html": 2.6,
-        "bathroom-renovation.html": 2.7,
-        "plumber-in-accra.html": 2.8,
-        "plumber-in-kumasi.html": 2.9,
-        "contact.html": 3,
-        "privacy-policy.html": 4,
-        "404.html": 5
-    };
+    /* Every destination has a position in the site's page sequence.
+       A jump across several entries gets a proportionally longer slide. */
+    var pageOrder = [
+        "index.html",
+        "gallery.html",
+        "services.html",
+        "commercial-plumbing.html",
+        "biodigester-installation.html",
+        "water-tank-installation.html",
+        "water-pump-installation.html",
+        "drain-cleaning.html",
+        "leak-detection-repair.html",
+        "bathroom-renovation.html",
+        "plumber-in-accra.html",
+        "plumber-in-kumasi.html",
+        "contact.html",
+        "privacy-policy.html",
+        "404.html"
+    ];
 
     function pageFileName(pathname) {
         var file = (pathname || "/").split("/").pop() || "index.html";
@@ -45,8 +47,12 @@
     }
 
     function pagePosition(pathname) {
-        var file = pageFileName(pathname);
-        return Object.prototype.hasOwnProperty.call(pageOrder, file) ? pageOrder[file] : 5;
+        var position = pageOrder.indexOf(pageFileName(pathname));
+        return position === -1 ? pageOrder.length : position;
+    }
+
+    function pageDistance(fromPath, toPath) {
+        return Math.max(1, Math.abs(pagePosition(toPath) - pagePosition(fromPath)));
     }
 
     function slideDirection(fromPath, toPath) {
@@ -59,11 +65,23 @@
         return cleanA === cleanB || pageFileName(cleanA) === pageFileName(cleanB);
     }
 
-    function savePageTransition(direction, toPath) {
+    function applyPageTransition(data) {
+        if (!data || (data.dir !== "forward" && data.dir !== "back")) return;
+        var distance = Math.max(1, Math.min(15, Number(data.distance) || 1));
+        /* Each extra page position adds 160ms; a one-page move stays at 520ms.
+           This keeps long jumps visibly longer without making them sluggish. */
+        var duration = 360 + (160 * distance);
+        document.documentElement.setAttribute("data-page-transition", data.dir);
+        document.documentElement.style.setProperty("--hp-page-transition-duration", duration + "ms");
+        document.documentElement.style.setProperty("--hp-page-transition-distance", String(distance));
+    }
+
+    function savePageTransition(direction, toPath, distance) {
         try {
             sessionStorage.setItem(pageTransitionKey, JSON.stringify({
                 dir: direction,
                 to: toPath,
+                distance: distance || 1,
                 at: Date.now()
             }));
         } catch (e) {}
@@ -72,22 +90,20 @@
     function consumePageTransition() {
         try {
             var raw = sessionStorage.getItem(pageTransitionKey);
-            if (!raw) return "";
+            if (!raw) return null;
             sessionStorage.removeItem(pageTransitionKey);
             var data = JSON.parse(raw);
-            if (!data || (data.dir !== "forward" && data.dir !== "back")) return "";
-            if (Date.now() - data.at > pageTransitionMaxAge) return "";
-            if (data.to && !samePagePath(data.to, location.pathname)) return "";
-            return data.dir;
+            if (!data || (data.dir !== "forward" && data.dir !== "back")) return null;
+            if (Date.now() - data.at > pageTransitionMaxAge) return null;
+            if (data.to && !samePagePath(data.to, location.pathname)) return null;
+            return data;
         } catch (e) {
-            return "";
+            return null;
         }
     }
 
     var pendingTransition = consumePageTransition();
-    if (pendingTransition) {
-        document.documentElement.setAttribute("data-page-transition", pendingTransition);
-    }
+    if (pendingTransition) applyPageTransition(pendingTransition);
 
     function initPageTransitions() {
         document.addEventListener("click", function (event) {
@@ -113,8 +129,10 @@
             if (samePagePath(url.pathname, location.pathname)) return;
 
             var direction = slideDirection(location.pathname, url.pathname);
-            savePageTransition(direction, url.pathname);
-            document.documentElement.setAttribute("data-page-transition", direction);
+            var distance = pageDistance(location.pathname, url.pathname);
+            var transition = { dir: direction, distance: distance };
+            savePageTransition(direction, url.pathname, distance);
+            applyPageTransition(transition);
         }, false);
 
         window.addEventListener("pageswap", function (event) {
@@ -122,6 +140,7 @@
 
             var destination = "";
             var direction = "";
+            var distance = 1;
             var activation = event.activation;
 
             if (activation && activation.entry && activation.entry.url) {
@@ -130,6 +149,7 @@
                     if (toUrl.origin === location.origin) {
                         destination = toUrl.pathname;
                         direction = slideDirection(location.pathname, destination);
+                        distance = pageDistance(location.pathname, destination);
                     }
                 } catch (e) {}
             }
@@ -141,6 +161,7 @@
                         var pending = JSON.parse(raw);
                         if (pending && (pending.dir === "forward" || pending.dir === "back")) {
                             direction = pending.dir;
+                            distance = Math.max(1, Number(pending.distance) || 1);
                             if (!destination && pending.to) destination = pending.to;
                         }
                     }
@@ -148,20 +169,18 @@
             }
 
             if (!direction) direction = "forward";
-            savePageTransition(direction, destination || location.pathname);
-            document.documentElement.setAttribute("data-page-transition", direction);
+            savePageTransition(direction, destination || location.pathname, distance);
+            applyPageTransition({ dir: direction, distance: distance });
         });
 
         window.addEventListener("pagereveal", function (event) {
             if (!event.viewTransition) return;
             /* On bfcache restores the script does not re-run, so try
                the freshly saved direction first, then the load-time one. */
-            var direction = consumePageTransition() ||
-                pendingTransition ||
-                document.documentElement.getAttribute("data-page-transition");
-            if (direction) {
-                pendingTransition = direction;
-                document.documentElement.setAttribute("data-page-transition", direction);
+            var transition = consumePageTransition() || pendingTransition;
+            if (transition) {
+                pendingTransition = transition;
+                applyPageTransition(transition);
             }
         });
     }

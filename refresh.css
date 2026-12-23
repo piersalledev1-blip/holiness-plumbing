@@ -2449,13 +2449,13 @@ body {
 }
 
 ::view-transition-group(root) {
-    animation-duration: 520ms;
+    animation-duration: var(--hp-page-transition-duration, 520ms);
     animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
 ::view-transition-old(root),
 ::view-transition-new(root) {
-    animation-duration: 520ms;
+    animation-duration: var(--hp-page-transition-duration, 520ms);
     animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
     animation-fill-mode: both;
     mix-blend-mode: normal;
