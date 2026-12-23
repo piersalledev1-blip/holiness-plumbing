@@ -228,12 +228,12 @@ body {
     padding-top: clamp(48px, 6vw, 70px);
 }
 
-.footer-col a {
+.footer-col a:not(.footer-btn) {
     display: inline-block;
     transition: color 0.2s ease, transform 0.2s var(--ease-out);
 }
 
-.footer-col a:hover {
+.footer-col a:not(.footer-btn):hover {
     color: var(--gold-soft);
     text-decoration: none;
 }
@@ -805,7 +805,7 @@ body {
     color: var(--white);
 }
 
-.trust-item span {
+.trust-item > div > span {
     display: block;
     font-size: 12.5px;
     line-height: 1.45;
@@ -823,7 +823,7 @@ body {
     .trust-icon { flex: 0 0 36px; width: 36px; height: 36px; }
     .trust-icon svg { width: 18px; height: 18px; }
     .trust-item strong { font-size: 16px; }
-    .trust-item span { font-size: 11.5px; }
+    .trust-item > div > span { font-size: 11.5px; }
 }
 
 

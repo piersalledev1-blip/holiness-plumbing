@@ -2945,7 +2945,7 @@ a {
     color: rgba(255, 255, 255, 0.72);
 }
 
-.footer-col a {
+.footer-col a:not(.footer-btn) {
     color: rgba(255, 255, 255, 0.74);
     font-size: 13px;
     line-height: 1.5;
@@ -2953,8 +2953,8 @@ a {
     transition: color 0.2s ease;
 }
 
-.footer-col a:hover,
-.footer-col a:focus-visible {
+.footer-col a:not(.footer-btn):hover,
+.footer-col a:not(.footer-btn):focus-visible {
     color: #ffffff;
     text-decoration: underline;
     text-underline-offset: 3px;
@@ -3055,7 +3055,7 @@ a {
         padding: 42px 6% 34px;
     }
 
-    .footer-col a,
+    .footer-col a:not(.footer-btn),
     .footer-col li {
         font-size: 12.5px;
     }
