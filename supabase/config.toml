@@ -1,0 +1,2 @@
+[functions.holiness-chat]
+verify_jwt = false
