@@ -45,3 +45,34 @@
 .hp-chat-error{color:#ffb2a8}
 @media(max-width:520px){.hp-chat-launcher{right:16px;bottom:18px;width:58px;height:58px}.hp-chat-panel{right:8px;bottom:84px;width:calc(100vw - 16px);height:min(660px,calc(100dvh - 100px));min-height:380px;border-radius:19px}.hp-chat-header{padding:14px}.hp-chat-body{padding:14px 12px 10px}}
 @media(prefers-reduced-motion:reduce){.hp-chat-panel{animation:none}.hp-chat-launcher,.hp-chat-send{transition:none}.hp-chat-body{scroll-behavior:auto}}
+
+/* Keep the AI assistant clear of the persistent WhatsApp action. */
+.hp-chat-launcher { right:24px; bottom:94px; }
+.hp-chat-panel { right:24px; bottom:94px; }
+
+@media (max-width:640px) {
+  /* WhatsApp stays a compact circular icon on phones, never the desktop pill. */
+  .wa-float {
+    width:54px !important;
+    min-width:54px !important;
+    max-width:54px !important;
+    height:54px !important;
+    min-height:54px !important;
+    max-height:54px !important;
+    aspect-ratio:1 / 1 !important;
+    padding:0 !important;
+    border-radius:50% !important;
+    gap:0 !important;
+  }
+  .wa-float-label { display:none !important; }
+  .wa-float-icon { width:100% !important; height:100% !important; }
+  .wa-float-icon svg { width:26px !important; height:26px !important; }
+  .hp-chat-launcher { right:16px; bottom:88px; width:54px; height:54px; }
+  .hp-chat-panel {
+    right:8px;
+    bottom:84px;
+    width:calc(100vw - 16px);
+    height:min(660px,calc(100dvh - 100px));
+    min-height:380px;
+  }
+}
