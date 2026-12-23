@@ -2445,16 +2445,16 @@ body {
 .hp-page-filmstrip { position: fixed; inset: 0; overflow: hidden; z-index: 2147483647; }
 
 /* =========================================================
-   MOBILE DRAWER — Emmancode's message-icon reveal
-   Icon slides right; the message label types/reveals beside it.
-   On close, the label retracts under the icon as it returns.
+   MOBILE DRAWER — Emmancode's message-icon text reveal
+   The message icon travels across the text as it types out.
+   Closing reverses both together: icon covers, text retracts.
 ========================================================= */
 .drawer-inner { padding-bottom: 124px; }
 
 .drawer-help-cta {
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
+    position: relative;
+    display: block;
+    width: 100%;
     min-height: 54px;
     margin-top: 22px;
     padding: 0 16px;
@@ -2467,36 +2467,47 @@ body {
 }
 
 .drawer-help-icon {
-    position: relative;
+    position: absolute;
     z-index: 2;
+    top: 50%;
+    left: 16px;
     display: inline-flex;
-    flex: 0 0 26px;
     align-items: center;
     justify-content: center;
     width: 26px;
     height: 26px;
     color: var(--gold-soft);
-    transform: translateX(0);
-    transition: transform 0.38s var(--ease-spring);
+    transform: translate(0, -50%);
+    transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
 }
-.drawer-help-icon svg { width: 22px; height: 22px; fill: currentColor; }
+.drawer-help-icon svg { display: block; width: 22px; height: 22px; fill: currentColor; }
+
 .drawer-help-label {
-    display: inline-block;
-    max-width: 0;
-    margin-left: -26px;
-    padding-left: 26px;
+    position: absolute;
+    z-index: 1;
+    top: 50%;
+    left: 16px;
+    display: block;
+    width: 150px;
     overflow: hidden;
-    opacity: 0;
+    opacity: 1;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
     white-space: nowrap;
     clip-path: inset(0 100% 0 0);
-    transition: max-width 0.42s steps(17, end), opacity 0.16s ease, clip-path 0.42s steps(17, end);
+    transform: translateY(-50%);
+    transition: clip-path 0.62s steps(16, end), opacity 0.12s ease;
 }
-.mobile-drawer.open .drawer-help-icon { transform: translateX(8px); }
+
+.mobile-drawer.open .drawer-help-icon {
+    transform: translate(142px, -50%);
+}
 .mobile-drawer.open .drawer-help-label {
-    max-width: 160px;
-    opacity: 1;
     clip-path: inset(0 0 0 0);
-    transition-delay: 0.08s, 0.12s, 0.08s;
+    transition-delay: 0.04s, 0.04s;
 }
 
 .drawer-cta {
@@ -2516,7 +2527,11 @@ body {
 .drawer-cta-label { display: inline-block; white-space: nowrap; }
 
 @media (prefers-reduced-motion: reduce) {
-    .drawer-help-icon, .drawer-help-label, .drawer-cta { transition: none !important; transform: none !important; }
+    .drawer-help-icon, .drawer-help-label, .drawer-cta {
+        transition: none !important;
+        transform: none !important;
+    }
+    .drawer-help-label { clip-path: none !important; }
 }
 
 
