@@ -516,3 +516,15 @@
 .sp-table-cookies th {
     width: auto;
 }
+
+.sp-related {
+    padding: 70px 6%;
+}
+
+.legal-contact-link {
+    color: #ffffff;
+}
+
+.legal-contact-link:hover {
+    color: #f5c93b;
+}
