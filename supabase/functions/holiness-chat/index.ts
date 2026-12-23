@@ -1,15 +1,10 @@
 const corsHeaders = {
-  "Access-Control-Allow-Headers": "content-type",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
   "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
   "Access-Control-Allow-Origin": "*",
 };
 
-const allowedOrigins = new Set([
-  "https://holinessplumbing.com",
-  "https://www.holinessplumbing.com",
-  "http://localhost:8792",
-  "http://127.0.0.1:8792",
-]);
+
 
 const businessSystemPrompt = `You are the official Holiness Plumbing & Construction AI information assistant on the company's public website.
 
