@@ -21,6 +21,7 @@ Thumbs.db
 node_modules/
 dist/
 build/
+/supabase/.temp/
 
 # Local client documents (not for the public repo)
 Overview - Holinessplumbing.pdf
