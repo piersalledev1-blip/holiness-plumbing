@@ -9,7 +9,7 @@
 
     /* --- Scroll reveal with gentle stagger ------------------ */
     var targets = document.querySelectorAll(
-        ".work-item, .svc-card, .hps-video-item, .testimonial-card, figure, section h2"
+        ".work-item, .svc-card, .hps-video-item, figure, section h2"
     );
 
     if (targets.length && "IntersectionObserver" in window && !reduceMotion) {

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56" role="img" aria-label="Holiness Plumbing &amp; Construction">
+  <defs>
+    <linearGradient id="gold" x1="8" y1="4" x2="48" y2="54" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F0D878"/>
+      <stop offset=".5" stop-color="#D4AF37"/>
+      <stop offset="1" stop-color="#A67C10"/>
+    </linearGradient>
+  </defs>
+  <path d="M28 3.5C20.4 13.2 9.5 22.3 9.5 35.2a18.5 18.5 0 0 0 37 0C46.5 22.3 35.6 13.2 28 3.5Z" fill="url(#gold)"/>
+  <path d="M19.5 23.5v17M36.5 23.5v17M20 32.5h16" fill="none" stroke="#0A1931" stroke-width="4.4" stroke-linecap="round"/>
+</svg>
