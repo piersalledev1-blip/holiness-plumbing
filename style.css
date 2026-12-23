@@ -3192,14 +3192,45 @@ a {
     text-align: left;
 }
 
+@property --testimonial-border-angle {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 0deg;
+}
+
+.testimonial-card.is-google {
+    isolation: isolate;
+}
+
+/* A travelling four-colour light arc: inspired by modern gradient motion,
+   but not a replica of Google's logo or interface. */
 .testimonial-card.is-google::before {
     content: "";
     position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 4px;
-    background: linear-gradient(90deg, #4285F4 0 25%, #EA4335 0 50%, #FBBC05 0 75%, #34A853 0 100%);
+    inset: 0;
+    z-index: 2;
+    padding: 2px;
+    border-radius: inherit;
+    pointer-events: none;
+    background: conic-gradient(
+        from var(--testimonial-border-angle),
+        transparent 0deg 222deg,
+        #4285F4 246deg,
+        #EA4335 270deg,
+        #FBBC05 294deg,
+        #34A853 318deg,
+        transparent 342deg 360deg
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    filter: drop-shadow(0 0 3px rgba(66, 133, 244, .18));
+    animation: testimonial-border-flow 6s linear infinite;
+}
+
+@keyframes testimonial-border-flow {
+    to { --testimonial-border-angle: 360deg; }
 }
 
 .review-head {
@@ -3476,6 +3507,16 @@ a {
 
     .testimonial-track {
         transition: none;
+    }
+
+    .testimonial-card.is-google::before {
+        animation: none;
+        background: conic-gradient(
+            #4285F4 0deg 90deg,
+            #EA4335 90deg 180deg,
+            #FBBC05 180deg 270deg,
+            #34A853 270deg 360deg
+        );
     }
 }
 
