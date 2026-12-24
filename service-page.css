@@ -333,21 +333,53 @@
     color: #ffffff;
 }
 
-.sp-cta {
+.sp-section.sp-cta,
+.sp-section.sp-cta:nth-of-type(even) {
     background: #0a1931;
     color: #ffffff;
 }
 
-.sp-cta h2 {
+.sp-section.sp-cta h2 {
     color: #ffffff;
 }
 
-.sp-cta p {
-    color: rgba(255, 255, 255, 0.78);
+.sp-section.sp-cta p {
+    color: rgba(255, 255, 255, 0.82);
 }
 
-.sp-cta .sp-hero-buttons a:last-child {
-    border-color: rgba(255, 255, 255, 0.55);
+.sp-section.sp-cta a,
+.sp-section.sp-cta .legal-contact-link {
+    color: #ffffff;
+    text-decoration-color: #e6c96a;
+}
+
+.sp-section.sp-cta a:hover,
+.sp-section.sp-cta .legal-contact-link:hover,
+.sp-section.sp-cta a:focus-visible,
+.sp-section.sp-cta .legal-contact-link:focus-visible {
+    color: #f5c93b;
+}
+
+.sp-section.sp-cta .sp-hero-buttons a:first-child {
+    color: #07152d;
+}
+
+.sp-section.sp-cta .sp-hero-buttons a:last-child {
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.7);
+}
+
+.sp-section.sp-cta .sp-hero-buttons a:last-child:hover,
+.sp-section.sp-cta .sp-hero-buttons a:last-child:focus-visible {
+    background: #c9a227;
+    border-color: #c9a227;
+    color: #07152d;
+}
+
+.sp-cta a:focus-visible,
+.sp-cta button:focus-visible {
+    outline: 2px solid #f5c93b;
+    outline-offset: 3px;
 }
 
 @media (min-width: 701px) and (max-width: 1000px) {

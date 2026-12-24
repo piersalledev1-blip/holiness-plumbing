@@ -2674,3 +2674,39 @@ html.hp-js-fade.hp-page-leaving body {
         padding-right: 0;
     }
 }
+
+
+/* =========================================================
+   CONTRAST FIXES — light sections & floating WhatsApp
+========================================================= */
+.sp-lead .sp-eyebrow,
+.sp-step-num,
+.work-info span,
+.gallery-section-heading .gallery-eyebrow,
+.svc-intro .svc-eyebrow,
+.svc-faq .svc-eyebrow,
+.svc-card-cat {
+    color: var(--gold-deep);
+}
+
+.review-stars,
+.google-rating-stars {
+    color: var(--gold-deep);
+}
+
+.google-review-leave {
+    color: #14539f;
+}
+
+.google-review-leave:hover {
+    color: #0f4080;
+}
+
+.wa-float {
+    background: #0f7a3d;
+    border-color: rgba(255, 255, 255, 0.45);
+}
+
+.wa-float:hover {
+    background: #0b6632;
+}
