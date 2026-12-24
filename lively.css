@@ -7,7 +7,14 @@
 html.lively-ready body {
     /* Opacity only: a retained transform on body would break
        position:fixed for the floating WhatsApp button. */
-    animation: livelyPageIn .7s ease;
+    animation: livelyPageIn .4s ease;
+}
+@supports (view-transition-name: none) {
+    /* Native cross-document view transitions handle the fade in
+       refresh.css; keep the body fade only for the JS fallback. */
+    html.lively-ready:not(.hp-js-fade) body {
+        animation: none;
+    }
 }
 @keyframes livelyPageIn {
     from { opacity: 0; }

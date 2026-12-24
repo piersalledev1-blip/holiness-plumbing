@@ -36,7 +36,7 @@
     function showWa() {
         var wa = document.querySelector(".wa-float");
         if (wa) {
-            setTimeout(function () { wa.classList.add("show"); }, reduceMotion ? 0 : 900);
+            setTimeout(function () { wa.classList.add("show"); }, reduceMotion ? 0 : 250);
         }
     }
     if (document.querySelector(".wa-float")) {

@@ -280,7 +280,7 @@ body {
     position: fixed;
     right: clamp(14px, 2.2vw, 26px);
     bottom: calc(clamp(14px, 2.2vw, 24px) + env(safe-area-inset-bottom, 0px));
-    z-index: 1200; /* Must sit above the open mobile drawer. */
+    z-index: 3001; /* Above open mobile drawer (1100) and cookie banner (3000); below AI chat (9997). */
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -2438,11 +2438,36 @@ body {
 
 
 /* =========================================================
-   PAGE TRANSITIONS — sequential page filmstrip
-   Intermediate pages are rendered in same-origin preview
-   frames and moved through one viewport at a time by JS.
+   PAGE TRANSITIONS — smooth cross-page movement
+   Native cross-document View Transitions where supported;
+   refresh.js adds a fade fallback in older browsers.
 ========================================================= */
-.hp-page-filmstrip { position: fixed; inset: 0; overflow: hidden; z-index: 2147483647; }
+@view-transition { navigation: auto; }
+
+::view-transition-old(root) {
+    animation: hpPageOut 0.22s ease both;
+}
+::view-transition-new(root) {
+    animation: hpPageIn 0.34s ease both;
+}
+@keyframes hpPageOut { to { opacity: 0; } }
+@keyframes hpPageIn { from { opacity: 0; } }
+
+/* Fallback for browsers without cross-document View Transitions. */
+html.hp-js-fade.hp-page-leaving body {
+    animation: hpPageExit 0.2s ease forwards !important;
+    pointer-events: none;
+}
+@keyframes hpPageExit { to { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+    @view-transition { navigation: none; }
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+        animation: none;
+    }
+    html.hp-js-fade.hp-page-leaving body { animation: none !important; }
+}
 
 /* =========================================================
    MOBILE DRAWER — Emmancode's message-icon text reveal

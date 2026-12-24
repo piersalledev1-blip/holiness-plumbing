@@ -409,6 +409,87 @@
         });
     }
 
+    /* -----------------------------------------------------
+       6. PAGE TRANSITIONS — native cross-document view
+          transitions where available; fade-out fallback
+          for browsers that do not support them yet.
+    ----------------------------------------------------- */
+    function supportsCrossDocumentViewTransitions() {
+        if (!("CSSStyleSheet" in window)) return false;
+        try {
+            var sheet = new CSSStyleSheet();
+            sheet.replaceSync("@view-transition { navigation: auto; }");
+            var rule = sheet.cssRules && sheet.cssRules[0];
+            return !!(rule && "navigation" in rule);
+        } catch (error) {
+            return false;
+        }
+    }
+
+    function initPageTransitions() {
+        if (reduceMotion) return;
+        if (supportsCrossDocumentViewTransitions()) return; /* Handled by refresh.css. */
+
+        var root = document.documentElement;
+        root.classList.add("hp-js-fade");
+
+        var leaving = false;
+
+        function isInternalNavigation(link) {
+            if (!link || !link.getAttribute) return false;
+            if (link.hasAttribute("download")) return false;
+            if (link.target && link.target !== "_self") return false;
+
+            var raw = link.getAttribute("href") || "";
+            if (!raw || raw.charAt(0) === "#") return false;
+            if (/^(mailto:|tel:|sms:|javascript:)/i.test(raw)) return false;
+
+            var url;
+            try {
+                url = new URL(link.href, window.location.href);
+            } catch (error) {
+                return false;
+            }
+
+            if (url.origin !== window.location.origin) return false;
+            if (url.pathname === window.location.pathname && url.search === window.location.search) {
+                return false;
+            }
+
+            return /\.html?$/i.test(url.pathname) || /\/$/.test(url.pathname);
+        }
+
+        document.addEventListener("click", function (event) {
+            if (event.defaultPrevented || event.button !== 0) return;
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+            var link = event.target && event.target.closest
+                ? event.target.closest("a[href]")
+                : null;
+            if (!link || !isInternalNavigation(link)) return;
+
+            event.preventDefault();
+            if (leaving) return;
+            leaving = true;
+
+            var destination = link.href;
+            root.classList.add("hp-page-leaving");
+
+            var started = false;
+            function go() {
+                if (started) return;
+                started = true;
+                window.location.href = destination;
+            }
+            window.setTimeout(go, 200);
+        });
+
+        window.addEventListener("pageshow", function () {
+            leaving = false;
+            root.classList.remove("hp-page-leaving");
+        });
+    }
+
     function init() {
         initHeaderHeight();
         initNav();
@@ -416,6 +497,7 @@
         initTestimonials();
         initServicesQuickNav();
         initContactForm();
+        initPageTransitions();
     }
 
     if (document.readyState === "loading") {

@@ -104,6 +104,7 @@
                     '<h2 class="cc-title" id="cc-title">Cookies &amp; privacy</h2>' +
                     '<button type="button" class="cc-close" data-cc-close aria-label="Close cookie banner">&times;</button>' +
                 '</div>' +
+                '<div class="cc-body">' +
                 '<p class="cc-text" id="cc-text">' +
                     'Holiness Plumbing &amp; Construction uses a strictly necessary cookie to remember your cookie choice. ' +
                     'With your permission, optional cookies may be used to understand how the site is used. ' +
@@ -127,6 +128,7 @@
                             '<span class="cc-switch-track" aria-hidden="true"></span>' +
                         '</label>' +
                     '</div>' +
+                '</div>' +
                 '</div>' +
                 '<div class="cc-actions">' +
                     '<button type="button" class="cc-btn cc-btn-primary" data-cc-accept>Accept all</button>' +
