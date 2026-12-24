@@ -11,4 +11,7 @@ ErrorDocument 404 /404.html
 
     # Consolidate the legacy homepage filename.
     RewriteRule ^index\.html$ https://holinessplumbing.com/ [R=301,L,NC]
+
+    # Redirect the old drain-cleaning page to the drainage systems page.
+    RewriteRule ^drain-cleaning\.html$ https://holinessplumbing.com/drainage-systems.html [R=301,L,NC]
 </IfModule>

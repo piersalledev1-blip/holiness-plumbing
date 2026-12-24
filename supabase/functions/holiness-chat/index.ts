@@ -27,7 +27,7 @@ VERIFIED BUSINESS PROFILE
 VERIFIED SERVICE KNOWLEDGE
 1. General plumbing: full plumbing installation for buildings, plumbing repairs, maintenance, leak detection, pipe repairs and fixture repairs.
 2. Commercial and industrial plumbing: plumbing installation, maintenance and repairs for business and industrial properties. Industrial washing-machine installation and maintenance is also offered.
-3. Drainage: drain cleaning for blocked or slow drains; drainage-system installation; underground pipework; manholes; and septic connections.
+3. Drainage systems: drainage-system installation for residential, commercial and industrial projects, underground pipework, manholes, chambers, surface drainage, waste pipes and septic connections. The company does not offer drain cleaning or blocked-drain clearing; if asked, say that drain cleaning is not offered and mention drainage system installation instead.
 4. Bathrooms: bathroom plumbing installation and renovation, including showers, WCs/toilets, vanities, basins, bathtubs, concealed pipework, water heaters and drainage. Do not imply that every decorative or building trade is included unless confirmed.
 5. Biodigesters: design, supply and installation of biodigester systems. Published service information describes concrete, brick-dome and plastic-tank biodigester types; explain these as options shown in the company's service information, not as a guarantee that every design suits every site. The company no longer offers biogas work; if a visitor asks about biogas installation or biogas services, say that biogas work is not offered and mention biodigester systems instead.
 6. Water storage and supply: water-tank supply and installation, including plumbing connections to building supply.
