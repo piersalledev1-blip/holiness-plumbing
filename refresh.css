@@ -31,7 +31,7 @@
     :root { --header-height: 70px; }
 }
 
-html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+html { scroll-behavior: smooth; scroll-padding-top: 0; }
 
 body {
     font-family: var(--sans);
