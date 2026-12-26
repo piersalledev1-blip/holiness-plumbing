@@ -127,16 +127,36 @@ body {
 
 .main-nav a.is-active,
 .main-nav a[aria-current="page"] {
+    background-color: transparent;
+    color: var(--white);
+}
+
+.main-nav a.is-active::after,
+.main-nav a[aria-current="page"]::after {
+    content: "";
+    position: absolute;
+    left: 15px;
+    right: 15px;
+    bottom: 4px;
+    height: 2px;
+    border-radius: 999px;
     background: var(--gold);
-    color: var(--navy);
+    pointer-events: none;
 }
 
 .main-nav a.is-active:hover,
 .main-nav a.is-active:focus-visible,
 .main-nav a[aria-current="page"]:hover,
 .main-nav a[aria-current="page"]:focus-visible {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: var(--white);
+}
+
+.main-nav a.is-active:hover::after,
+.main-nav a.is-active:focus-visible::after,
+.main-nav a[aria-current="page"]:hover::after,
+.main-nav a[aria-current="page"]:focus-visible::after {
     background: var(--gold-soft);
-    color: var(--navy);
 }
 
 .header-cta {
