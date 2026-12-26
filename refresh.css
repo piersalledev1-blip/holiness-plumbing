@@ -1,6 +1,6 @@
 /* =========================================================
    HOLINESS PLUMBING — BRAND REFRESH
-   Logo lockup, sliding gold navigation, larger WhatsApp CTA,
+   Logo lockup, green header navigation, larger WhatsApp CTA,
    editorial homepage sections, refreshed services directory
    and contact page. Loaded after all page stylesheets.
 ========================================================= */
@@ -9,6 +9,10 @@
     --navy: #0A1931;
     --navy-deep: #071528;
     --navy-soft: #10284a;
+    --green: #0E4A36;
+    --green-deep: #083326;
+    --green-soft: #16654B;
+    --green-tint: rgba(255, 255, 255, 0.14);
     --gold: #D4AF37;
     --gold-soft: #E6C75C;
     --gold-pale: #F3E6B8;
@@ -57,16 +61,17 @@ body {
 .site-header {
     min-height: 78px;
     padding: 14px clamp(18px, 4.6vw, 64px);
-    background: rgba(255, 255, 255, 0.95);
-    border-bottom: 1px solid rgba(10, 25, 49, 0.08);
+    background: rgba(14, 74, 54, 0.96);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     -webkit-backdrop-filter: saturate(140%) blur(14px);
     backdrop-filter: saturate(140%) blur(14px);
-    transition: box-shadow 0.3s ease, background-color 0.3s ease;
+    transition: box-shadow 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
 }
 
 .site-header.scrolled {
-    background: rgba(255, 255, 255, 0.98);
-    box-shadow: 0 12px 34px rgba(10, 25, 49, 0.10);
+    background: rgba(8, 51, 38, 0.98);
+    border-bottom-color: rgba(255, 255, 255, 0.16);
+    box-shadow: 0 12px 34px rgba(3, 22, 16, 0.28);
 }
 
 .brand-logo {
@@ -85,7 +90,7 @@ body {
     max-width: none;
 }
 
-/* Sliding gold pill navigation */
+/* Static pill navigation */
 .main-nav {
     position: relative;
     display: flex;
@@ -103,40 +108,36 @@ body {
     min-height: 42px;
     padding: 0 15px;
     border-radius: 999px;
-    color: var(--navy);
+    background-color: transparent;
+    color: rgba(255, 255, 255, 0.9);
     font-family: var(--sans);
     font-size: 14px;
     font-weight: 600;
     letter-spacing: 0.005em;
     white-space: nowrap;
     text-decoration: none;
-    transition: color 0.25s ease;
+    transition: color 0.18s ease, background-color 0.18s ease;
 }
 
 .main-nav a:hover,
-.main-nav a:focus-visible,
-.main-nav a.is-active {
-    color: var(--navy);
+.main-nav a:focus-visible {
+    background-color: var(--green-tint);
+    color: var(--white);
 }
 
-.nav-indicator {
-    position: absolute;
-    top: 50%;
-    left: 0;
-    z-index: 0;
-    width: 0;
-    height: 42px;
-    border-radius: 999px;
+.main-nav a.is-active,
+.main-nav a[aria-current="page"] {
     background: linear-gradient(135deg, var(--gold-soft), var(--gold));
-    box-shadow: 0 8px 18px rgba(212, 175, 55, 0.32);
-    opacity: 0;
-    pointer-events: none;
-    transform: translate(0, -50%);
-    transition:
-        transform 0.36s var(--ease-spring),
-        width 0.36s var(--ease-spring),
-        opacity 0.2s ease;
-    will-change: transform, width;
+    color: var(--navy);
+    box-shadow: 0 8px 18px rgba(3, 22, 16, 0.24);
+}
+
+.main-nav a.is-active:hover,
+.main-nav a.is-active:focus-visible,
+.main-nav a[aria-current="page"]:hover,
+.main-nav a[aria-current="page"]:focus-visible {
+    background: linear-gradient(135deg, var(--gold-soft), var(--gold));
+    color: var(--navy);
 }
 
 .header-cta {
@@ -160,11 +161,12 @@ body {
 .header-cta:hover {
     background: var(--navy);
     color: var(--white);
-    box-shadow: 0 10px 22px rgba(10, 25, 49, 0.22);
+    box-shadow: 0 10px 22px rgba(3, 22, 16, 0.28);
 }
 
 .mobile-menu-button {
     border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(3, 22, 16, 0.24);
 }
 
 .mobile-drawer {
@@ -204,7 +206,6 @@ body {
     .main-nav, .header-cta { display: none !important; }
     .mobile-menu-button { display: flex !important; margin-left: auto; }
     .brand-logo img { height: 42px; }
-    .nav-indicator { display: none; }
 }
 
 @media (max-width: 380px) {
@@ -2570,8 +2571,8 @@ html.hp-js-fade.hp-page-leaving body {
 }
 
 .site-header {
-    padding-left: max(var(--site-page-gutter), calc((100vw - var(--site-content-max)) / 2));
-    padding-right: max(var(--site-page-gutter), calc((100vw - var(--site-content-max)) / 2));
+    padding-left: clamp(20px, 3vw, 48px);
+    padding-right: clamp(20px, 3vw, 48px);
 }
 
 .footer-inner,

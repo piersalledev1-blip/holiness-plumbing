@@ -1,6 +1,6 @@
 /* =========================================================
    HOLINESS PLUMBING — BRAND REFRESH BEHAVIOUR
-   Sliding gold navigation pill, seamless infinite review
+   Green header navigation states, seamless infinite review
    slider, services quick-nav highlight and contact form
    WhatsApp handoff. Progressive enhancement — the site
    works fully without JavaScript.
@@ -37,7 +37,7 @@
     }
 
     /* -----------------------------------------------------
-       1. NAVIGATION — sliding gold pill + active state
+       1. NAVIGATION — active page state
     ----------------------------------------------------- */
     function initNav() {
         var nav = document.querySelector(".main-nav");
@@ -45,25 +45,6 @@
 
         var links = Array.prototype.slice.call(nav.querySelectorAll("a"));
         if (!links.length) return;
-
-        /* The moving gold pill is designed for the visible horizontal
-           desktop navigation only. If links are hidden, stacked or wrapped
-           into multiple rows, keep the nav static rather than sliding badly. */
-        function hasHorizontalNavLayout() {
-            var navStyle = window.getComputedStyle(nav);
-            if (navStyle.display === "none" || navStyle.visibility === "hidden") return false;
-            if (navStyle.display.indexOf("flex") === -1 || navStyle.flexDirection !== "row") return false;
-            var visibleLinks = links.filter(function (link) {
-                var rect = link.getBoundingClientRect();
-                var style = window.getComputedStyle(link);
-                return style.display !== "none" && style.visibility !== "hidden" && rect.width > 0 && rect.height > 0;
-            });
-            if (visibleLinks.length < 2) return false;
-            var firstTop = visibleLinks[0].getBoundingClientRect().top;
-            return visibleLinks.every(function (link) {
-                return Math.abs(link.getBoundingClientRect().top - firstTop) <= 2;
-            });
-        }
 
         var currentPage = window.location.pathname.split("/").pop() || "index.html";
         if (currentPage === "") currentPage = "index.html";
@@ -91,66 +72,22 @@
             return false;
         }
 
-        var activeLink = null;
         links.forEach(function (link) {
             if (isActiveTarget(link.getAttribute("href") || "")) {
-                activeLink = link;
                 link.classList.add("is-active");
                 link.setAttribute("aria-current", "page");
             }
         });
 
-        if (!hasHorizontalNavLayout()) return;
-
-        var indicator = document.createElement("span");
-        indicator.className = "nav-indicator";
-        indicator.setAttribute("aria-hidden", "true");
-        nav.insertBefore(indicator, nav.firstChild);
-
-        function moveIndicator(link, show) {
-            if (!hasHorizontalNavLayout()) {
-                indicator.style.opacity = "0";
-                return;
-            }
-            if (!link) {
-                indicator.style.opacity = "0";
-                return;
-            }
-            var navRect = nav.getBoundingClientRect();
-            var linkRect = link.getBoundingClientRect();
-            indicator.style.width = linkRect.width + "px";
-            indicator.style.transform = "translate(" + (linkRect.left - navRect.left) + "px, -50%)";
-            indicator.style.opacity = show === false ? "0" : "1";
-        }
-
-        function moveToActive() { moveIndicator(activeLink, true); }
-
-        requestAnimationFrame(moveToActive);
-        window.addEventListener("load", moveToActive);
-        window.setTimeout(moveToActive, 350);
-        window.addEventListener("resize", moveToActive);
-        if (document.fonts && document.fonts.ready) {
-            document.fonts.ready.then(moveToActive);
-        }
-
         links.forEach(function (link) {
-            link.addEventListener("mouseenter", function () { moveIndicator(link, true); });
-            link.addEventListener("focus", function () { moveIndicator(link, true); });
             link.addEventListener("click", function () {
                 links.forEach(function (other) {
                     other.classList.remove("is-active");
                     other.removeAttribute("aria-current");
                 });
-                activeLink = link;
                 link.classList.add("is-active");
                 link.setAttribute("aria-current", "page");
-                moveIndicator(link, true);
             });
-        });
-
-        nav.addEventListener("mouseleave", moveToActive);
-        nav.addEventListener("focusout", function (event) {
-            if (!nav.contains(event.relatedTarget)) moveToActive();
         });
     }
 
