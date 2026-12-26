@@ -2799,3 +2799,121 @@ html.hp-js-fade.hp-page-leaving body {
 .wa-float:hover {
     transform: translateY(-1px);
 }
+
+/* =========================================================
+   READABILITY PASS
+   Raise small supporting copy, labels, buttons and footer
+   text so everything is comfortably legible on desktop
+   and mobile without disturbing the heading hierarchy.
+========================================================= */
+
+/* Navigation, drawer and shared buttons */
+.header-cta { font-size: 14px; }
+.btn-pill { font-size: 14.5px; }
+.text-link { font-size: 14.5px; }
+.drawer-title { font-size: 14px; }
+.drawer-cta { font-size: 15px; }
+.final-button { font-size: 14.5px; }
+
+/* Homepage supporting copy */
+.hero-social-proof { font-size: 15px; }
+.trust-item > div > span { font-size: 14px; line-height: 1.5; }
+.why-item p { font-size: 15.5px; line-height: 1.75; }
+.why-item .why-call { font-size: 14.5px; }
+.process-step p { font-size: 15.5px; line-height: 1.75; }
+.services-intro { font-size: 15.5px; }
+.work-showcase-intro { font-size: 15.5px; }
+.work-showcase .work-cat { font-size: 12.5px; }
+.work-gallery-note { font-size: 14px; }
+.work-section-dark .work-gallery-button { font-size: 14.5px; }
+.services-full-button { font-size: 14px; }
+.service-more,
+.services-section .service-quote-button { font-size: 14px; }
+.service-desc { font-size: 15.5px; }
+.testimonials-eyebrow { font-size: 13px; }
+.review-meta { font-size: 13.5px; color: var(--muted); }
+.google-review-summary { font-size: 15px; }
+.about-facts span { font-size: 13px; }
+.areas-property-types { font-size: 15px; }
+
+/* Footer */
+.footer-heading { font-size: 13px; letter-spacing: 0.14em; }
+.footer-col a:not(.footer-btn),
+.footer-col li { font-size: 14.5px; line-height: 1.75; }
+.footer-about { font-size: 15px !important; line-height: 1.7; }
+.footer-contact li { font-size: 14.5px; }
+.footer-contact a[href^="mailto:"] { font-size: 14px; }
+.footer-btn { font-size: 14px; }
+.footer-legal .footer-cookie-settings,
+.site-footer .footer-bottom p { font-size: 13px; }
+
+/* Services directory and service cards */
+.svc-eyebrow,
+.gallery-eyebrow,
+.sp-eyebrow { font-size: 13px; letter-spacing: 0.14em; }
+.svc-quicknav a { font-size: 14px; }
+.svc-group-heading > span { font-size: 13px; }
+.svc-card-number { font-size: 12.5px; }
+.svc-card-cat { font-size: 12px; }
+.svc-card p { font-size: 15px; line-height: 1.7; }
+.svc-card a,
+.svc-gallery-bridge a,
+.svc-final-cta > div:last-child a { font-size: 14px; }
+.svc-hero-content > p:not(.svc-eyebrow),
+.svc-intro .svc-container > p:last-child,
+.svc-group-heading p,
+.svc-final-cta p:not(.svc-eyebrow) { font-size: 15.5px; line-height: 1.75; }
+
+/* Individual service pages */
+.sp-breadcrumb { font-size: 13.5px; }
+.sp-hero-text,
+.gallery-hero-text { font-size: 16px; line-height: 1.75; }
+.sp-section p { font-size: 16px; line-height: 1.8; }
+.sp-list li { font-size: 15.5px; }
+.sp-steps p { font-size: 15px; line-height: 1.7; }
+.sp-step-num { font-size: 12.5px; }
+.sp-figure figcaption { font-size: 13.5px; }
+.sp-faq-item p { font-size: 15.5px; }
+.sp-related-grid a { font-size: 14px; min-height: 48px; }
+.sp-lead .sp-meta { font-size: 13.5px; }
+.sp-table th,
+.sp-table td { font-size: 15px; line-height: 1.65; }
+.sp-table-compare th { font-size: 13.5px; }
+.sp-inline-links { font-size: 14.5px !important; }
+
+/* Gallery */
+.gallery-section-heading p:not(.gallery-eyebrow),
+.gallery-cta p:not(.gallery-eyebrow) { font-size: 15.5px; }
+.work-filter { font-size: 13.5px; }
+.work-info span { font-size: 12px; }
+#lightbox-title { font-size: 15px; }
+
+/* Contact page */
+.contact-field label { font-size: 14px; }
+.contact-form-note { font-size: 13.5px; }
+.contact-form-status { font-size: 14.5px; }
+.contact-method span { font-size: 13px; }
+.contact-method small { font-size: 14.5px; }
+.contact-side-note { font-size: 15px; }
+.contact-side-areas { font-size: 14.5px; }
+
+/* Shared section buttons */
+.svc-hero-buttons a,
+.sp-hero-buttons a,
+.gallery-cta-buttons a { font-size: 14.5px; }
+
+@media (max-width: 960px) {
+    .hero-eyebrow { font-size: 13px; }
+    .hero-meta li { font-size: 14px; }
+    .hero-btn { font-size: 14px; }
+    .trust-item > div > span { font-size: 13.5px; }
+}
+
+@media (max-width: 700px) {
+    .service-desc { font-size: 15px; }
+    .service-actions .service-more { font-size: 14px; }
+    .work-showcase .work-title { font-size: 16px; }
+    .svc-card p { font-size: 15px; }
+    .footer-col a:not(.footer-btn),
+    .footer-col li { font-size: 14px; }
+}

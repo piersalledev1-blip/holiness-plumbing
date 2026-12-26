@@ -68,7 +68,7 @@
     display: block;
     margin-top: 2px;
     color: #667085;
-    font-size: 11px;
+    font-size: 12px;
     line-height: 1.4;
 }
 .hp-chat-close {
@@ -107,7 +107,7 @@
 .hp-chat-welcome p {
     margin: 0;
     color: #5F5A50;
-    font-size: 13px;
+    font-size: 14px;
     line-height: 1.6;
 }
 .hp-chat-suggestions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
@@ -118,7 +118,7 @@
     background: #ffffff;
     color: #1D1B18;
     font: inherit;
-    font-size: 12px;
+    font-size: 13px;
     line-height: 1.4;
     cursor: pointer;
 }
@@ -129,7 +129,7 @@
     margin: 10px 0;
     padding: 10px 12px;
     border-radius: 10px;
-    font-size: 13px;
+    font-size: 14px;
     line-height: 1.65;
     overflow-wrap: anywhere;
     white-space: pre-wrap;
@@ -200,7 +200,7 @@
     outline: 0 !important;
     background: transparent;
     color: #1D1B18;
-    font: 400 13px/1.5 "Source Sans 3", "Segoe UI", Arial, sans-serif;
+    font: 400 14px/1.5 "Source Sans 3", "Segoe UI", Arial, sans-serif;
     padding: 8px 0;
 }
 .hp-chat-input::placeholder { color: #7a8694; }
@@ -212,7 +212,7 @@
     border-radius: 6px;
     background: #1D1B18;
     color: #ffffff;
-    font: 600 12px "Source Sans 3", "Segoe UI", Arial, sans-serif;
+    font: 600 13px "Source Sans 3", "Segoe UI", Arial, sans-serif;
     cursor: pointer;
     transition: background-color 0.2s ease;
 }
@@ -226,7 +226,7 @@
     gap: 10px;
     margin-top: 8px;
     color: #667085;
-    font-size: 10.5px;
+    font-size: 11.5px;
     line-height: 1.45;
 }
 .hp-chat-reset {
@@ -234,7 +234,7 @@
     border: 0;
     background: transparent;
     color: #1D1B18;
-    font: 600 10.5px "Source Sans 3", "Segoe UI", Arial, sans-serif;
+    font: 600 11.5px "Source Sans 3", "Segoe UI", Arial, sans-serif;
     cursor: pointer;
     padding: 0;
     text-decoration: underline;
@@ -262,7 +262,7 @@
 .hp-chat-message.assistant strong { font-weight: 700; color: #1D1B18; }
 .hp-chat-message.assistant em { font-style: italic; }
 .hp-chat-message.assistant code { padding: 1px 4px; border-radius: 4px; background: rgba(29, 27, 24, 0.07); font: inherit; }
-.hp-chat-message.assistant .hp-chat-subheading { display: block; margin: 2px 0 7px; font-size: 13.5px; line-height: 1.5; }
+.hp-chat-message.assistant .hp-chat-subheading { display: block; margin: 2px 0 7px; font-size: 14px; line-height: 1.5; }
 
 @media (max-width: 520px) {
     .hp-chat-launcher { right: 16px; bottom: 88px; width: 52px; height: 52px; }
