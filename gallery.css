@@ -252,6 +252,16 @@
     color: rgba(255, 255, 255, 0.78);
 }
 
+.gallery-cta p a {
+    color: #E6C75C;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.gallery-cta p a:hover {
+    color: #ffffff;
+}
+
 .gallery-cta-buttons {
     display: flex;
     justify-content: center;
