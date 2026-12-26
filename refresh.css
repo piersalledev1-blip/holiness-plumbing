@@ -2390,8 +2390,16 @@ body {
     margin-top: 4px;
 }
 
-.contact-form-actions .btn-pill { border: 1px solid var(--gold); cursor: pointer; }
-.contact-form-note { margin: 0; font-size: 12.5px; line-height: 1.55; color: var(--muted); }
+.contact-form-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.contact-form-actions .btn-pill { cursor: pointer; }
+.contact-form-actions .btn-gold { border-color: var(--gold); }
+.contact-form-actions .btn-outline-navy { border-color: rgba(29, 27, 24, 0.35); }
+.contact-form-note { flex: 1 1 220px; margin: 0; font-size: 12.5px; line-height: 1.55; color: var(--muted); }
 .contact-form-status { grid-column: 1 / -1; margin: 0; min-height: 1.4em; font-size: 13.5px; color: var(--gold-deep); }
 
 .contact-side { display: grid; gap: 0; border-top: 1px solid var(--line); }
@@ -2498,7 +2506,9 @@ body {
 @media (max-width: 600px) {
     .contact-form { grid-template-columns: 1fr; }
     .contact-form-actions { flex-direction: column; align-items: stretch; }
+    .contact-form-buttons { flex-direction: column; width: 100%; }
     .contact-form-actions .btn-pill { width: 100%; }
+    .contact-form-note { flex-basis: auto; }
     .contact-hero-actions { flex-direction: column; align-items: stretch; }
     .contact-hero-actions .btn-pill { width: 100%; }
     .contact-cta-actions { width: 100%; flex-direction: column; }

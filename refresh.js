@@ -389,6 +389,31 @@
                 "I found you through your website and would like to discuss a quote."
             ];
 
+            var submitter = event.submitter || document.activeElement;
+            var channel = submitter && submitter.getAttribute
+                ? submitter.getAttribute("data-contact-channel")
+                : "whatsapp";
+
+            if (channel === "email") {
+                var subject = "Plumbing quote request: " + service + " in " + location;
+                var mailto = "mailto:holinessplumbingconstruction@gmail.com"
+                    + "?subject=" + encodeURIComponent(subject)
+                    + "&body=" + encodeURIComponent(lines.join("\n"));
+
+                if (status) {
+                    status.textContent = "Opening your email app with your project details…";
+                }
+
+                var link = document.createElement("a");
+                link.href = mailto;
+                link.rel = "noopener";
+                link.style.display = "none";
+                document.body.appendChild(link);
+                link.click();
+                link.remove();
+                return;
+            }
+
             var url = "https://wa.me/233249771732?text=" + encodeURIComponent(lines.join("\n"));
 
             if (status) {
