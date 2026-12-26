@@ -149,6 +149,15 @@ if (
         setDrawerPosition(0, true);
 
         document.body.style.overflow = "hidden";
+
+        /* Move focus into the drawer so keyboard users do not tab through the page behind it. */
+        window.setTimeout(function() {
+
+            if (drawerOpen) {
+                closeButton.focus({ preventScroll: true });
+            }
+
+        }, 60);
     }
 
 
@@ -186,6 +195,10 @@ if (
             `translate3d(${width}px, 0, 0)`;
 
         document.body.style.overflow = "";
+
+        if (drawer.contains(document.activeElement)) {
+            menuButton.focus({ preventScroll: true });
+        }
     }
 
 
@@ -224,6 +237,53 @@ if (
         function() {
 
             closeDrawer();
+
+        }
+    );
+
+
+    document.addEventListener(
+        "keydown",
+        function(event) {
+
+            if (!drawerOpen) {
+                return;
+            }
+
+            if (event.key === "Escape" || event.key === "Esc") {
+                event.preventDefault();
+                closeDrawer();
+                menuButton.focus({ preventScroll: true });
+                return;
+            }
+
+            if (event.key === "Tab") {
+                const focusables = Array.prototype.slice
+                    .call(
+                        drawer.querySelectorAll(
+                            'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+                        )
+                    )
+                    .filter(function(element) {
+                        return element.offsetWidth > 0 || element.offsetHeight > 0;
+                    });
+
+                if (!focusables.length) {
+                    return;
+                }
+
+                const first = focusables[0];
+                const last = focusables[focusables.length - 1];
+                const activeInside = drawer.contains(document.activeElement);
+
+                if (event.shiftKey && (!activeInside || document.activeElement === first)) {
+                    event.preventDefault();
+                    last.focus({ preventScroll: true });
+                } else if (!event.shiftKey && (!activeInside || document.activeElement === last)) {
+                    event.preventDefault();
+                    first.focus({ preventScroll: true });
+                }
+            }
 
         }
     );

@@ -2397,6 +2397,7 @@ body {
     display: flex;
     flex-direction: column;
     gap: 5px;
+    min-width: 0;
     padding: 20px 0;
     border-bottom: 1px solid var(--line);
     text-decoration: none;
@@ -2425,7 +2426,7 @@ body {
 .contact-method[href^="mailto:"] strong {
     font-size: clamp(16px, 1.45vw, 20px);
     letter-spacing: 0.005em;
-    overflow-wrap: break-word;
+    overflow-wrap: anywhere;
 }
 
 .contact-method small {
@@ -2599,6 +2600,7 @@ html.hp-js-fade.hp-page-leaving body {
 .faq-inner,
 .explore-inner,
 .svc-container,
+.svc-hero-content,
 .sp-container,
 .contact-hero-inner,
 .contact-cta-inner,
@@ -2651,6 +2653,7 @@ html.hp-js-fade.hp-page-leaving body {
     .faq-inner,
     .explore-inner,
     .svc-container,
+    .svc-hero-content,
     .sp-container,
     .contact-hero-inner,
     .contact-cta-inner,
