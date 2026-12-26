@@ -16,36 +16,36 @@
   launcher.setAttribute("aria-expanded", "false");
   launcher.innerHTML = icon;
 
+  const welcomeMarkup = `
+      <div class="hp-chat-welcome">
+        <strong>Ask us a question</strong>
+        <p>Services, areas we cover, or how to get a quote. For exact quotes, message us on WhatsApp.</p>
+        <div class="hp-chat-suggestions">
+          <button class="hp-chat-suggestion" type="button">What services do you offer?</button>
+          <button class="hp-chat-suggestion" type="button">Do you serve my area?</button>
+          <button class="hp-chat-suggestion" type="button">How do I get a quote?</button>
+        </div>
+      </div>`;
+
   const panel = document.createElement("section");
   panel.id = "hp-chat-panel";
   panel.className = "hp-chat-panel";
   panel.setAttribute("role", "dialog");
-  panel.setAttribute("aria-label", "Holiness Plumbing & Construction AI Assistant");
+  panel.setAttribute("aria-label", "Chat with Holiness Plumbing & Construction");
   panel.setAttribute("aria-modal", "false");
   panel.hidden = true;
   panel.innerHTML = `
     <header class="hp-chat-header">
-      <div class="hp-chat-mark">${icon}</div>
-      <div class="hp-chat-heading"><strong>Holiness Plumbing &amp; Construction</strong><span><i class="hp-chat-status"></i> AI-powered information assistant</span></div>
+      <div class="hp-chat-heading"><strong>Holiness Plumbing</strong><span>AI assistant</span></div>
       <button class="hp-chat-close" type="button" aria-label="Close chat">×</button>
     </header>
-    <div class="hp-chat-body" id="hp-chat-body" aria-live="polite" aria-relevant="additions text">
-      <div class="hp-chat-welcome">
-        <strong>How can we help with your project?</strong>
-        <p>Ask about our plumbing services, project types or service areas. For a quotation, we’ll guide you to WhatsApp.</p>
-        <div class="hp-chat-suggestions">
-          <button class="hp-chat-suggestion" type="button">What services do you offer?</button>
-          <button class="hp-chat-suggestion" type="button">Do you serve my area?</button>
-          <button class="hp-chat-suggestion" type="button">How do I request a quote?</button>
-        </div>
-      </div>
-    </div>
+    <div class="hp-chat-body" id="hp-chat-body" aria-live="polite" aria-relevant="additions text">${welcomeMarkup}</div>
     <footer class="hp-chat-footer">
       <form class="hp-chat-compose" id="hp-chat-form">
-        <textarea class="hp-chat-input" id="hp-chat-input" rows="1" maxlength="1000" placeholder="Type your question..." aria-label="Your message"></textarea>
-        <button class="hp-chat-send" id="hp-chat-send" type="submit" aria-label="Send message">${'<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m4 12 15-7-4.5 14-3.1-5.4L4 12Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m11.4 13.6 4.1-4.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'}</button>
+        <textarea class="hp-chat-input" id="hp-chat-input" rows="1" maxlength="1000" placeholder="Type your question" aria-label="Your message"></textarea>
+        <button class="hp-chat-send" id="hp-chat-send" type="submit">Send</button>
       </form>
-      <div class="hp-chat-meta"><span>AI provider processes messages. Don’t share sensitive information.</span><span><a class="hp-chat-whatsapp" href="https://wa.me/233249771732" target="_blank" rel="noopener noreferrer">WhatsApp</a> · <button class="hp-chat-reset" id="hp-chat-reset" type="button">New chat</button></span></div>
+      <div class="hp-chat-meta"><span>AI answers can be wrong. <a class="hp-chat-whatsapp" href="${whatsapp}?text=${encodeURIComponent("Hello Holiness Plumbing & Construction, I have a question about your services.")}" target="_blank" rel="noopener noreferrer">WhatsApp us</a> for a quote.</span><button class="hp-chat-reset" id="hp-chat-reset" type="button">Start over</button></div>
     </footer>`;
   document.body.append(launcher, panel);
 
@@ -156,9 +156,9 @@
   }
   function resetChat() {
     history.length = 0;
-    body.innerHTML = '<div class="hp-chat-welcome"><strong>How can we help with your project?</strong><p>Ask about our plumbing services, project types or service areas. For a quotation, we’ll guide you to WhatsApp.</p><div class="hp-chat-suggestions"><button class="hp-chat-suggestion" type="button">What services do you offer?</button><button class="hp-chat-suggestion" type="button">Do you serve my area?</button><button class="hp-chat-suggestion" type="button">How do I request a quote?</button></div></div>';
+    body.innerHTML = welcomeMarkup;
     input.value = "";
-    input.style.height = "39px";
+    input.style.height = "36px";
     input.focus();
   }
   async function sendMessage(text) {
@@ -173,7 +173,7 @@
     addMessage("user", clean);
     history.push({ role: "user", content: clean });
     input.value = "";
-    input.style.height = "39px";
+    input.style.height = "36px";
     send.disabled = true;
     const typing = showTyping();
     try {
@@ -223,7 +223,7 @@
   });
   input.addEventListener("input", () => {
     input.style.height = "auto";
-    input.style.height = Math.min(input.scrollHeight, 112) + "px";
+    input.style.height = Math.min(input.scrollHeight, 100) + "px";
   });
   input.addEventListener("keydown", event => {
     if (event.key === "Enter" && !event.shiftKey) {
