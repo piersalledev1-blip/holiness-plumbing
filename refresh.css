@@ -2538,74 +2538,13 @@ html.hp-js-fade.hp-page-leaving body {
 }
 
 /* =========================================================
-   MOBILE DRAWER — Emmancode's message-icon text reveal
-   The message icon travels across the text as it types out.
-   Closing reverses both together: icon covers, text retracts.
+   MOBILE DRAWER — nav and WhatsApp/quote CTA spacing
 ========================================================= */
 .drawer-inner { padding-bottom: 124px; }
 
-.drawer-help-cta {
-    position: relative;
-    display: block;
-    width: 100%;
-    min-height: 54px;
-    margin-top: 22px;
-    padding: 0 16px;
-    overflow: hidden;
-    border: 1px solid rgba(212, 175, 55, 0.42);
-    border-radius: 999px;
-    color: #fff;
-    text-decoration: none;
-    background: rgba(255, 255, 255, 0.07);
-}
-
-.drawer-help-icon {
-    position: absolute;
-    z-index: 2;
-    top: 50%;
-    left: 16px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 26px;
-    height: 26px;
-    color: var(--gold-soft);
-    transform: translate(0, -50%);
-    transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
-    will-change: transform;
-}
-.drawer-help-icon svg { display: block; width: 22px; height: 22px; fill: currentColor; }
-
-.drawer-help-label {
-    position: absolute;
-    z-index: 1;
-    top: 50%;
-    left: 16px;
-    display: block;
-    width: 150px;
-    overflow: hidden;
-    opacity: 1;
-    color: #fff;
-    font-size: 14px;
-    font-weight: 600;
-    line-height: 20px;
-    white-space: nowrap;
-    clip-path: inset(0 100% 0 0);
-    transform: translateY(-50%);
-    transition: clip-path 0.62s steps(16, end), opacity 0.12s ease;
-}
-
-.mobile-drawer.open .drawer-help-icon {
-    transform: translate(142px, -50%);
-}
-.mobile-drawer.open .drawer-help-label {
-    clip-path: inset(0 0 0 0);
-    transition-delay: 0.04s, 0.04s;
-}
-
 .drawer-cta {
     gap: 10px;
-    margin-top: 14px;
+    margin-top: 22px;
     overflow: hidden;
 }
 .drawer-cta-icon {
@@ -2620,11 +2559,10 @@ html.hp-js-fade.hp-page-leaving body {
 .drawer-cta-label { display: inline-block; white-space: nowrap; }
 
 @media (prefers-reduced-motion: reduce) {
-    .drawer-help-icon, .drawer-help-label, .drawer-cta {
+    .drawer-cta {
         transition: none !important;
         transform: none !important;
     }
-    .drawer-help-label { clip-path: none !important; }
 }
 
 
