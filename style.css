@@ -4,9 +4,9 @@
     top: 0;
     z-index: 10000;
     padding: 12px 18px;
-    background: #0a1931;
+    background: #1D1B18;
     color: #ffffff;
-    font-family: "Inter", sans-serif;
+    font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif;
     font-size: 14px;
     font-weight: 600;
     text-decoration: none;
@@ -39,7 +39,7 @@ body {
     background: #FAFAF8;
     color: #1A1A1A;
 
-    font-family: "Inter", sans-serif;
+    font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif;
 }
 
 img,
@@ -80,7 +80,7 @@ a {
 }
 
 .site-header.scrolled {
-    box-shadow: 0 8px 30px rgba(10, 25, 49, 0.10);
+    box-shadow: 0 8px 30px rgba(29, 27, 24, 0.10);
 }
 
 
@@ -99,7 +99,7 @@ a {
 
 .brand-name,
 .brand-subtitle {
-    color: #0A1931 !important;
+    color: #1D1B18 !important;
 }
 
 .brand-name {
@@ -141,7 +141,7 @@ a {
 }
 
 .main-nav a {
-    color: #0A1931;
+    color: #1D1B18;
 
     font-size: 11px;
     font-weight: 600;
@@ -170,7 +170,7 @@ a {
     padding: 0 20px;
 
     background: #D4AF37;
-    color: #0A1931;
+    color: #1D1B18;
 
     text-decoration: none;
 
@@ -184,7 +184,7 @@ a {
 }
 
 .header-cta:hover {
-    background: #0A1931;
+    background: #1D1B18;
     color: #ffffff;
 
     transform: translateY(-1px);
@@ -229,7 +229,7 @@ a {
     width: 20px;
     height: 2px;
 
-    background: #0A1931;
+    background: #1D1B18;
 
     pointer-events: none;
 }
@@ -402,7 +402,7 @@ a {
     margin-top: 35px;
 
     background: #D4AF37;
-    color: #0A1931;
+    color: #1D1B18;
 
     text-decoration: none;
 
@@ -428,12 +428,12 @@ a {
 
     padding: 80px 6%;
 
-    background-color: #0A1931;
+    background-color: #1D1B18;
 
     background-image:
         linear-gradient(
-            rgba(10, 25, 49, 0.65),
-            rgba(10, 25, 49, 0.65)
+            rgba(29, 27, 24, 0.65),
+            rgba(29, 27, 24, 0.65)
         ),
         url('assets/images/bathroom/freestanding-tub.webp');
 
@@ -459,12 +459,12 @@ a {
 
     margin: 0 0 30px;
 
-    font-family: "Playfair Display", serif;
+    font-family: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
     font-size: clamp(56px, 6.5vw, 88px);
     font-weight: 700;
 
     line-height: 1.04;
-    letter-spacing: -0.025em;
+    letter-spacing: 0.005em;
 
     color: #FFFFFF;
 }
@@ -540,7 +540,7 @@ a {
 
 .hero-btn-primary {
     background: #D4AF37;
-    color: #0A1931;
+    color: #1D1B18;
 
     border: 1px solid #D4AF37;
 }
@@ -561,7 +561,7 @@ a {
 
 .hero-btn-secondary:hover {
     background: #FFFFFF;
-    color: #0A1931;
+    color: #1D1B18;
 
     transform: translateY(-2px);
 }
@@ -695,7 +695,7 @@ a {
         font-size: clamp(34px, 9.5vw, 48px);
 
         line-height: 1.04;
-        letter-spacing: -0.02em;
+        letter-spacing: 0.005em;
     }
 
     .hero-subtitle {
@@ -754,7 +754,7 @@ a {
     padding: 42px 6%;
     box-sizing: border-box;
 
-    background: #0A1931;
+    background: #1D1B18;
 
     border-top: 3px solid #D4AF37;
     border-bottom: 3px solid #D4AF37;
@@ -771,7 +771,7 @@ a {
 .hps-trust-heading {
     margin: 0 0 32px;
 
-    font-family: "Inter", Arial, sans-serif;
+    font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif;
     font-size: 11px;
     font-weight: 600;
     line-height: 1.5;
@@ -805,7 +805,7 @@ a {
 
 .hps-trust-number,
 .hps-trust-static {
-    font-family: "Playfair Display", Georgia, serif;
+    font-family: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
     font-size: 42px;
     font-weight: 800;
     line-height: 1;
@@ -816,7 +816,7 @@ a {
 .hps-trust-plus {
     margin-left: 2px;
 
-    font-family: "Playfair Display", Georgia, serif;
+    font-family: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
     font-size: 42px;
     font-weight: 800;
     line-height: 1;
@@ -830,7 +830,7 @@ a {
     max-width: 210px;
     margin: 10px auto 0;
 
-    font-family: "Inter", Arial, sans-serif;
+    font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif;
     font-size: 12px;
     font-weight: 500;
     line-height: 1.5;
@@ -939,7 +939,7 @@ a {
     font-size:26px;
     font-weight:700;
     line-height:1.15;
-    color:#0A1931;
+    color:#1D1B18;
 }
 
 .hps-why-intro{
@@ -965,7 +965,7 @@ a {
     background:#ffffff;
     border:1px solid #D4AF37;
     border-radius:8px;
-    box-shadow:0 3px 12px rgba(10,25,49,.04);
+    box-shadow:0 3px 12px rgba(29, 27, 24,.04);
 }
 
 .hps-why-icon{
@@ -992,7 +992,7 @@ a {
     font-size:16px;
     font-weight:700;
     line-height:1.2;
-    color:#0A1931;
+    color:#1D1B18;
 }
 
 .hps-why-content p{
@@ -1004,14 +1004,14 @@ a {
 }
 
 .hps-why-emergency{
-    background:#0A1931;
+    background:#1D1B18;
     border-color:#D4AF37;
 }
 
 .hps-why-emergency .hps-why-icon{
     background:#D4AF37;
     border-color:#D4AF37;
-    color:#0A1931;
+    color:#1D1B18;
 }
 
 .hps-why-emergency .hps-why-content h3{
@@ -1030,7 +1030,7 @@ a {
     padding:7px 11px;
     background:#D4AF37;
     border:1px solid #D4AF37;
-    color:#0A1931;
+    color:#1D1B18;
     font-family:Arial,sans-serif;
     font-size:10px;
     font-weight:700;
@@ -1054,7 +1054,7 @@ a {
 }
 
 .hps-why-local strong{
-    color:#0A1931;
+    color:#1D1B18;
 }
 
 .hps-why-cta{
@@ -1082,12 +1082,12 @@ a {
 .hps-why-button{
     background:#D4AF37;
     border:1px solid #D4AF37;
-    color:#0A1931;
+    color:#1D1B18;
 }
 
 .hps-why-phone{
-    background:#0A1931;
-    border:1px solid #0A1931;
+    background:#1D1B18;
+    border:1px solid #1D1B18;
     color:#ffffff;
 }
 
@@ -1161,7 +1161,7 @@ a {
 
 .section-eyebrow {
     margin: 0 0 8px;
-    font-family: "Inter", sans-serif;
+    font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif;
     font-size: 11px;
     font-weight: 600;
     letter-spacing: 2px;
@@ -1170,15 +1170,15 @@ a {
 
 .section-heading h2 {
     margin: 0 0 12px;
-    font-family: "Playfair Display", serif;
+    font-family: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
     font-size: 34px;
     line-height: 1.2;
-    color: #0a1931;
+    color: #1D1B18;
 }
 
 .section-subtitle {
     margin: 0;
-    font-family: "Inter", sans-serif;
+    font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif;
     font-size: 13px;
     line-height: 1.6;
     color: #666666;
@@ -1203,9 +1203,9 @@ a {
     flex: 0 0 auto;
     padding: 11px 20px;
     background: transparent;
-    border: 1px solid rgba(10, 25, 49, 0.2);
-    color: #0a1931;
-    font-family: "Inter", sans-serif;
+    border: 1px solid rgba(29, 27, 24, 0.2);
+    color: #1D1B18;
+    font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif;
     font-size: 11px;
     font-weight: 500;
     letter-spacing: 0.5px;
@@ -1218,7 +1218,7 @@ a {
 .work-filter.active {
     background: #d4af37;
     border-color: #d4af37;
-    color: #0a1931;
+    color: #1D1B18;
 }
 
 
@@ -1255,7 +1255,7 @@ a {
     background: transparent;
     overflow: hidden;
     border-radius: 24px;
-    box-shadow: 0 8px 32px rgba(10, 25, 49, 0.08);
+    box-shadow: 0 8px 32px rgba(29, 27, 24, 0.08);
     cursor: pointer;
 }
 
@@ -1273,7 +1273,7 @@ a {
     inset: 0;
     background: linear-gradient(
         to top,
-        rgba(10, 25, 49, 0.8),
+        rgba(29, 27, 24, 0.8),
         transparent 60%
     );
     opacity: 0;
@@ -1294,7 +1294,7 @@ a {
     right: 20px;
     bottom: 18px;
     z-index: 2;
-    font-family: "Inter", sans-serif;
+    font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif;
     font-size: 12px;
     font-weight: 500;
     line-height: 1.4;
@@ -1329,8 +1329,8 @@ a {
     padding: 10px 24px;
     background: #d4af37;
     border: 1px solid #d4af37;
-    color: #0a1931;
-    font-family: "Inter", sans-serif;
+    color: #1D1B18;
+    font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif;
     font-size: 11px;
     font-weight: 600;
     text-decoration: none;
@@ -1338,8 +1338,8 @@ a {
 }
 
 .work-gallery-button:hover {
-    background: #0a1931;
-    border-color: #0a1931;
+    background: #1D1B18;
+    border-color: #1D1B18;
     color: #ffffff;
 }
 
@@ -1356,7 +1356,7 @@ a {
     align-items: center;
     justify-content: center;
     padding: 30px;
-    background: rgba(10, 25, 49, 0.94);
+    background: rgba(29, 27, 24, 0.94);
     opacity: 0;
     visibility: hidden;
     transition: 0.25s ease;
@@ -1386,7 +1386,7 @@ a {
 #lightbox-title {
     margin: 18px auto 0;
     max-width: 800px;
-    font-family: "Playfair Display", serif;
+    font-family: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
     font-size: 22px;
     line-height: 1.3;
     color: #ffffff;
@@ -1618,7 +1618,7 @@ a {
 
 .services-heading .section-eyebrow {
     margin: 0 0 14px;
-    font-family: "Inter", sans-serif;
+    font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif;
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 2px;
@@ -1628,25 +1628,25 @@ a {
 
 .services-heading h2 {
     margin: 0;
-    font-family: "Playfair Display", Georgia, serif;
+    font-family: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
     font-size: clamp(34px, 4vw, 52px);
     font-weight: 700;
     line-height: 1.06;
-    letter-spacing: -0.02em;
-    color: #0a1931;
+    letter-spacing: 0.005em;
+    color: #1D1B18;
 }
 
 .services-intro {
     max-width: 350px;
     margin: 0 0 6px;
-    font-family: "Inter", sans-serif;
+    font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif;
     font-size: 13.5px;
     line-height: 1.75;
     color: #4d5a6c;
 }
 
 .services-list {
-    border-top: 1px solid rgba(10, 25, 49, 0.14);
+    border-top: 1px solid rgba(29, 27, 24, 0.14);
 }
 
 .service-row {
@@ -1655,7 +1655,7 @@ a {
     align-items: center;
     gap: 12px 34px;
     padding: 25px 12px;
-    border-bottom: 1px solid rgba(10, 25, 49, 0.14);
+    border-bottom: 1px solid rgba(29, 27, 24, 0.14);
     transition: background-color 0.25s ease;
 }
 
@@ -1664,11 +1664,11 @@ a {
 }
 
 .service-row:hover .service-number {
-    color: #0a1931;
+    color: #1D1B18;
 }
 
 .service-number {
-    font-family: "Playfair Display", Georgia, serif;
+    font-family: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
     font-size: 15px;
     font-weight: 700;
     letter-spacing: 1px;
@@ -1678,21 +1678,21 @@ a {
 
 .service-copy h3 {
     margin: 0;
-    font-family: "Playfair Display", Georgia, serif;
+    font-family: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
     font-size: 23px;
     font-weight: 700;
     line-height: 1.22;
-    letter-spacing: -0.01em;
-    color: #0a1931;
+    letter-spacing: 0.005em;
+    color: #1D1B18;
 }
 
 .service-desc {
     margin: 0;
     max-width: 52ch;
-    font-family: "Inter", sans-serif;
+    font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif;
     font-size: 14px;
     line-height: 1.7;
-    color: #556274;
+    color: #5F5A50;
 }
 
 .service-quote-button {
@@ -1702,11 +1702,11 @@ a {
     gap: 8px;
     min-height: 44px;
     padding: 0 18px;
-    border: 1px solid rgba(10, 25, 49, 0.26);
+    border: 1px solid rgba(29, 27, 24, 0.26);
     border-radius: 999px;
     background: transparent;
-    color: #0a1931;
-    font-family: "Inter", sans-serif;
+    color: #1D1B18;
+    font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif;
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.4px;
@@ -1722,7 +1722,7 @@ a {
 .service-quote-button:hover {
     background: #c9a227;
     border-color: #c9a227;
-    color: #0a1931;
+    color: #1D1B18;
     transform: translateY(-2px);
 }
 
@@ -1742,8 +1742,8 @@ a {
     padding: 0 28px;
     border-radius: 999px;
     background: #c9a227;
-    color: #0a1931;
-    font-family: "Inter", sans-serif;
+    color: #1D1B18;
+    font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif;
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.4px;
@@ -1756,7 +1756,7 @@ a {
 
 .services-full-button:hover {
     transform: translateY(-2px);
-    background: #0a1931;
+    background: #1D1B18;
     color: #ffffff;
 }
 
@@ -1875,7 +1875,7 @@ a {
     background: #dc2626;
     color: #ffffff;
 
-    font-family: "Inter", sans-serif;
+    font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif;
     font-size: 11px;
     font-weight: 500;
 
@@ -1974,7 +1974,7 @@ a {
 .about-content .section-eyebrow {
     margin: 0 0 15px;
 
-    font-family: "Inter", sans-serif;
+    font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif;
     font-size: 11px;
     font-weight: 600;
     letter-spacing: 2px;
@@ -1991,11 +1991,11 @@ a {
     max-width: 750px;
     margin: 0 0 28px;
 
-    font-family: "Playfair Display", serif;
+    font-family: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
     font-size: clamp(34px, 4vw, 52px);
     font-weight: 700;
     line-height: 1.12;
-    color: #0a1931;
+    color: #1D1B18;
 }
 
 
@@ -2006,7 +2006,7 @@ a {
 .about-content p:not(.section-eyebrow) {
     margin: 0 0 20px;
 
-    font-family: "Inter", sans-serif;
+    font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif;
     font-size: 14px;
     font-weight: 400;
     line-height: 1.85;
@@ -2089,7 +2089,7 @@ a {
     overflow: hidden;
     border-radius: 24px;
     background: #f5f5f0;
-    box-shadow: 0 8px 32px rgba(10, 25, 49, 0.08);
+    box-shadow: 0 8px 32px rgba(29, 27, 24, 0.08);
 }
 
 .map-wrapper iframe {
@@ -2110,9 +2110,9 @@ a {
 
     border: 1px solid #d4af37;
     background: #d4af37;
-    color: #0a1931;
+    color: #1D1B18;
 
-    font-family: "Inter", sans-serif;
+    font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif;
     font-size: 11px;
     font-weight: 500;
     letter-spacing: 0.5px;
@@ -2122,8 +2122,8 @@ a {
 }
 
 .directions-button:hover {
-    background: #0a1931;
-    border-color: #0a1931;
+    background: #1D1B18;
+    border-color: #1D1B18;
     color: #ffffff;
 }
 
@@ -2137,12 +2137,12 @@ a {
 .hours-column h3 {
     margin: 0 0 25px;
 
-    font-family: "Playfair Display", serif;
+    font-family: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
     font-size: clamp(28px, 3vw, 40px);
     font-weight: 700;
     line-height: 1.2;
 
-    color: #0a1931;
+    color: #1D1B18;
 }
 
 .open-status {
@@ -2156,7 +2156,7 @@ a {
 
     border-radius: 50px;
 
-    font-family: "Inter", sans-serif;
+    font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif;
     font-size: 10px;
     font-weight: 500;
     letter-spacing: 0.8px;
@@ -2185,9 +2185,9 @@ a {
 
     padding: 20px 0;
 
-    border-bottom: 1px solid rgba(10, 25, 49, 0.1);
+    border-bottom: 1px solid rgba(29, 27, 24, 0.1);
 
-    font-family: "Inter", sans-serif;
+    font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif;
     font-size: 13px;
 }
 
@@ -2196,7 +2196,7 @@ a {
 }
 
 .hours-row strong {
-    color: #0a1931;
+    color: #1D1B18;
     font-weight: 500;
     text-align: right;
 }
@@ -2215,10 +2215,10 @@ a {
 
     padding: 17px 0;
 
-    border-bottom: 1px solid rgba(10, 25, 49, 0.1);
+    border-bottom: 1px solid rgba(29, 27, 24, 0.1);
 
     text-decoration: none;
-    font-family: "Inter", sans-serif;
+    font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif;
 }
 
 .contact-details span {
@@ -2227,7 +2227,7 @@ a {
 }
 
 .contact-details strong {
-    color: #0a1931;
+    color: #1D1B18;
     font-size: 13px;
     font-weight: 500;
 }
@@ -2352,19 +2352,19 @@ a {
 .service-area-column h3 {
     margin: 0 0 20px;
 
-    font-family: "Playfair Display", serif;
+    font-family: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
     font-size: clamp(28px, 3vw, 40px);
     font-weight: 700;
     line-height: 1.2;
 
-    color: #0a1931;
+    color: #1D1B18;
 }
 
 .location-description {
     max-width: 600px;
     margin: 0 0 30px;
 
-    font-family: "Inter", sans-serif;
+    font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif;
     font-size: 14px;
     font-weight: 400;
     line-height: 1.8;
@@ -2392,14 +2392,14 @@ a {
     min-height: 52px;
     padding: 14px 18px;
 
-    border: 1px solid rgba(10, 25, 49, 0.1);
+    border: 1px solid rgba(29, 27, 24, 0.1);
     background: #ffffff;
 
-    font-family: "Inter", sans-serif;
+    font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif;
     font-size: 13px;
     font-weight: 500;
 
-    color: #0a1931;
+    color: #1D1B18;
 
     transition:
         background 0.25s ease,
@@ -2408,16 +2408,16 @@ a {
 }
 
 .service-area-item:hover {
-    background: #0a1931;
-    border-color: #0a1931;
+    background: #1D1B18;
+    border-color: #1D1B18;
     color: #ffffff;
     transform: translateY(-2px);
 }
 
 .service-area-wide {
     grid-column: 1 / -1;
-    background: #0a1931;
-    border-color: #0a1931;
+    background: #1D1B18;
+    border-color: #1D1B18;
     color: #ffffff;
 }
 
@@ -2438,17 +2438,17 @@ a {
     display: block;
     margin-bottom: 7px;
 
-    font-family: "Inter", sans-serif;
+    font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif;
     font-size: 13px;
     font-weight: 600;
 
-    color: #0a1931;
+    color: #1D1B18;
 }
 
 .location-note p {
     margin: 0;
 
-    font-family: "Inter", sans-serif;
+    font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif;
     font-size: 12px;
     line-height: 1.7;
 
@@ -2471,12 +2471,12 @@ a {
 .hours-column h3 {
     margin: 0 0 25px;
 
-    font-family: "Playfair Display", serif;
+    font-family: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
     font-size: clamp(28px, 3vw, 40px);
     font-weight: 700;
     line-height: 1.2;
 
-    color: #0a1931;
+    color: #1D1B18;
 }
 
 
@@ -2495,7 +2495,7 @@ a {
 
     border-radius: 50px;
 
-    font-family: "Inter", sans-serif;
+    font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif;
     font-size: 10px;
     font-weight: 500;
     letter-spacing: 0.8px;
@@ -2529,9 +2529,9 @@ a {
 
     padding: 20px 0;
 
-    border-bottom: 1px solid rgba(10, 25, 49, 0.1);
+    border-bottom: 1px solid rgba(29, 27, 24, 0.1);
 
-    font-family: "Inter", sans-serif;
+    font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif;
     font-size: 13px;
 }
 
@@ -2540,7 +2540,7 @@ a {
 }
 
 .hours-row strong {
-    color: #0a1931;
+    color: #1D1B18;
     font-weight: 500;
     text-align: right;
 }
@@ -2564,10 +2564,10 @@ a {
 
     padding: 17px 0;
 
-    border-bottom: 1px solid rgba(10, 25, 49, 0.1);
+    border-bottom: 1px solid rgba(29, 27, 24, 0.1);
 
     text-decoration: none;
-    font-family: "Inter", sans-serif;
+    font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif;
 }
 
 .contact-details span {
@@ -2576,7 +2576,7 @@ a {
 }
 
 .contact-details strong {
-    color: #0a1931;
+    color: #1D1B18;
     font-size: 13px;
     font-weight: 500;
 }
@@ -2679,7 +2679,7 @@ a {
     width: 100%;
     padding: 110px 6%;
 
-    background: #0a1931;
+    background: #1D1B18;
     color: #ffffff;
 
     text-align: center;
@@ -2698,7 +2698,7 @@ a {
 .final-cta h2 {
     margin: 0 auto 24px;
 
-    font-family: "Playfair Display", serif;
+    font-family: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
     font-size: clamp(38px, 5vw, 64px);
     font-weight: 700;
     line-height: 1.1;
@@ -2710,7 +2710,7 @@ a {
     max-width: 650px;
     margin: 0 auto;
 
-    font-family: "Inter", sans-serif;
+    font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif;
     font-size: 15px;
     line-height: 1.8;
 
@@ -2722,7 +2722,7 @@ a {
 
     margin-top: 35px;
 
-    font-family: "Playfair Display", serif;
+    font-family: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
     font-size: clamp(32px, 5vw, 54px);
     font-weight: 700;
 
@@ -2754,7 +2754,7 @@ a {
     min-height: 50px;
     padding: 0 24px;
 
-    font-family: "Inter", sans-serif;
+    font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif;
     font-size: 11px;
     font-weight: 500;
     letter-spacing: 0.5px;
@@ -2767,7 +2767,7 @@ a {
 .final-button-gold {
     background: #d4af37;
     border: 1px solid #d4af37;
-    color: #0a1931;
+    color: #1D1B18;
 }
 
 .final-button-gold:hover {
@@ -2778,7 +2778,7 @@ a {
 .final-button-white {
     background: #ffffff;
     border: 1px solid #ffffff;
-    color: #0a1931;
+    color: #1D1B18;
 }
 
 .final-button-white:hover {
@@ -2794,7 +2794,7 @@ a {
 
 .final-button-outline:hover {
     background: #d4af37;
-    color: #0a1931;
+    color: #1D1B18;
 }
 
 
@@ -2805,16 +2805,16 @@ a {
 .site-footer {
     width: 100%;
     padding: 0;
-    background: #071528;
+    background: #12110F;
     border-top: 1px solid rgba(212, 175, 55, 0.55);
     color: rgba(255, 255, 255, 0.72);
     text-align: left;
-    font-family: "Inter", sans-serif;
+    font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif;
 }
 
 .site-footer p {
     margin: 0;
-    font-family: "Inter", sans-serif;
+    font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif;
     font-size: 14px;
     line-height: 1.7;
     letter-spacing: 0;
@@ -2888,7 +2888,7 @@ a {
     min-height: 42px;
     padding: 0 18px;
     border-radius: 999px;
-    font-family: "Inter", sans-serif;
+    font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif;
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.4px;
@@ -2899,13 +2899,13 @@ a {
 .footer-btn-primary {
     background: #d4af37;
     border: 1px solid #d4af37;
-    color: #0a1931;
+    color: #1D1B18;
 }
 
 .footer-btn-primary:hover {
     background: #ffffff;
     border-color: #ffffff;
-    color: #0a1931;
+    color: #1D1B18;
     transform: translateY(-2px);
 }
 
@@ -2922,7 +2922,7 @@ a {
 
 .footer-heading {
     margin: 4px 0 18px;
-    font-family: "Inter", sans-serif;
+    font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif;
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 1.8px;
@@ -3141,17 +3141,17 @@ a {
 
 .testimonials-heading h2 {
     margin-bottom: 18px;
-    font-family: "Playfair Display", Georgia, serif;
+    font-family: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
     font-size: clamp(34px, 4.5vw, 54px);
     line-height: 1.06;
     font-weight: 700;
-    letter-spacing: -0.02em;
+    letter-spacing: 0.005em;
 }
 
 .testimonials-heading p {
     max-width: 620px;
     margin: 0 auto;
-    color: #556274;
+    color: #5F5A50;
     font-size: 16px;
     line-height: 1.8;
 }
@@ -3309,7 +3309,7 @@ a {
 .review-avatar.av-green { background: #188038; }
 .review-avatar.av-yellow { background: #f9ab00; color: #202124; }
 .review-avatar.av-teal { background: #00796b; }
-.review-avatar.av-navy { background: #14213d; }
+.review-avatar.av-navy { background: #1D1B18; }
 
 .review-name {
     display: block;
@@ -3526,7 +3526,7 @@ a {
    ========================================================= */
 
 .work-section-dark {
-    background: #0a1931;
+    background: #1D1B18;
     padding: 100px 5% 88px;
 }
 
@@ -3545,11 +3545,11 @@ a {
 .work-showcase-head h2 {
     margin: 0;
     max-width: 760px;
-    font-family: "Playfair Display", Georgia, serif;
+    font-family: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
     font-size: clamp(34px, 4.2vw, 56px);
     font-weight: 700;
     line-height: 1.08;
-    letter-spacing: -0.02em;
+    letter-spacing: 0.005em;
     color: #ffffff;
 }
 
@@ -3560,7 +3560,7 @@ a {
 .work-showcase-intro {
     max-width: 330px;
     margin: 0 0 6px;
-    font-family: "Inter", sans-serif;
+    font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif;
     font-size: 13.5px;
     line-height: 1.75;
     color: rgba(255, 255, 255, 0.7);
@@ -3590,7 +3590,7 @@ a {
     aspect-ratio: auto;
     border-radius: 20px;
     border: 1px solid rgba(255, 255, 255, 0.12);
-    background: #10243d;
+    background: #2B2822;
     box-shadow: none;
 }
 
@@ -3605,10 +3605,10 @@ a {
     opacity: 1;
     background: linear-gradient(
         to top,
-        rgba(7, 20, 39, 0.92) 0%,
-        rgba(7, 20, 39, 0.48) 38%,
-        rgba(7, 20, 39, 0.08) 68%,
-        rgba(7, 20, 39, 0) 100%
+        rgba(18, 16, 13, 0.92) 0%,
+        rgba(18, 16, 13, 0.48) 38%,
+        rgba(18, 16, 13, 0.08) 68%,
+        rgba(18, 16, 13, 0) 100%
     );
     transition: opacity 0.35s ease;
 }
@@ -3631,7 +3631,7 @@ a {
 }
 
 .work-showcase .work-cat {
-    font-family: "Inter", sans-serif;
+    font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif;
     font-size: 11px;
     font-weight: 700;
     line-height: 1.2;
@@ -3641,7 +3641,7 @@ a {
 }
 
 .work-showcase .work-title {
-    font-family: "Playfair Display", Georgia, serif;
+    font-family: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
     font-size: 18px;
     font-weight: 700;
     line-height: 1.2;
@@ -3677,7 +3677,7 @@ a {
 
 .work-gallery-count {
     margin: 0 0 4px;
-    font-family: "Playfair Display", Georgia, serif;
+    font-family: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
     font-size: 23px;
     line-height: 1.25;
     color: #ffffff;
@@ -3685,7 +3685,7 @@ a {
 
 .work-gallery-note {
     margin: 0;
-    font-family: "Inter", sans-serif;
+    font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif;
     font-size: 12.5px;
     line-height: 1.5;
     color: rgba(255, 255, 255, 0.64);
@@ -3702,8 +3702,8 @@ a {
     border-radius: 999px;
     border: 1px solid #d4af37;
     background: #d4af37;
-    color: #0a1931;
-    font-family: "Inter", sans-serif;
+    color: #1D1B18;
+    font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif;
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.3px;
@@ -3715,7 +3715,7 @@ a {
 .work-section-dark .work-gallery-button:hover {
     background: #ffffff;
     border-color: #ffffff;
-    color: #0a1931;
+    color: #1D1B18;
     transform: translateY(-2px);
 }
 

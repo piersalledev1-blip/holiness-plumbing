@@ -1,7 +1,7 @@
 .gallery-hero {
     width: 100%;
     padding: 120px 6% 100px;
-    background: #0a1931;
+    background: #1D1B18;
     color: #ffffff;
     text-align: center;
 }
@@ -14,7 +14,7 @@
 
 .gallery-eyebrow {
     margin: 0 0 16px;
-    font-family: "Inter", sans-serif;
+    font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif;
     font-size: 11px;
     font-weight: 600;
     letter-spacing: 2px;
@@ -25,7 +25,7 @@
 .gallery-hero h1 {
     max-width: 850px;
     margin: 0 auto 24px;
-    font-family: "Playfair Display", serif;
+    font-family: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
     font-size: clamp(40px, 5vw, 64px);
     font-weight: 700;
     line-height: 1.1;
@@ -35,7 +35,7 @@
 .gallery-hero-text {
     max-width: 720px;
     margin: 0 auto;
-    font-family: "Inter", sans-serif;
+    font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif;
     font-size: 15px;
     font-weight: 400;
     line-height: 1.8;
@@ -68,16 +68,16 @@
 
 .gallery-section-heading h2 {
     margin: 0 0 22px;
-    font-family: "Playfair Display", serif;
+    font-family: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
     font-size: clamp(34px, 4vw, 50px);
     font-weight: 700;
     line-height: 1.15;
-    color: #0a1931;
+    color: #1D1B18;
 }
 
 .gallery-section-heading p:not(.gallery-eyebrow) {
     margin: 0 auto;
-    font-family: "Inter", sans-serif;
+    font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif;
     font-size: 14px;
     line-height: 1.8;
     color: #626262;
@@ -94,11 +94,11 @@
 
 .work-filter {
     padding: 12px 20px;
-    border: 1px solid rgba(10, 25, 49, 0.18);
+    border: 1px solid rgba(29, 27, 24, 0.18);
     border-radius: 0;
     background: #ffffff;
-    color: #0a1931;
-    font-family: "Inter", sans-serif;
+    color: #1D1B18;
+    font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif;
     font-size: 12px;
     font-weight: 600;
     letter-spacing: 0.4px;
@@ -115,8 +115,8 @@
 }
 
 .work-filter.active {
-    background: #0a1931;
-    border-color: #0a1931;
+    background: #1D1B18;
+    border-color: #1D1B18;
     color: #ffffff;
 }
 
@@ -165,7 +165,7 @@
 .work-info span {
     display: block;
     margin-bottom: 7px;
-    font-family: "Inter", sans-serif;
+    font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif;
     font-size: 10px;
     font-weight: 600;
     letter-spacing: 1.5px;
@@ -175,11 +175,11 @@
 
 .work-info h3 {
     margin: 0;
-    font-family: "Playfair Display", serif;
+    font-family: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
     font-size: 21px;
     font-weight: 700;
     line-height: 1.25;
-    color: #0a1931;
+    color: #1D1B18;
 }
 
 
@@ -223,7 +223,7 @@
 .gallery-cta {
     width: 100%;
     padding: 100px 6%;
-    background: #0a1931;
+    background: #1D1B18;
     color: #ffffff;
     text-align: center;
 }
@@ -236,7 +236,7 @@
 
 .gallery-cta h2 {
     margin: 0 0 20px;
-    font-family: "Playfair Display", serif;
+    font-family: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
     font-size: clamp(34px, 4vw, 50px);
     font-weight: 700;
     line-height: 1.15;
@@ -246,7 +246,7 @@
 .gallery-cta p:not(.gallery-eyebrow) {
     max-width: 650px;
     margin: 0 auto;
-    font-family: "Inter", sans-serif;
+    font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif;
     font-size: 14px;
     line-height: 1.8;
     color: rgba(255, 255, 255, 0.78);
@@ -268,7 +268,7 @@
     padding: 0 26px;
     border: 1px solid #c9a227;
     text-decoration: none;
-    font-family: "Inter", sans-serif;
+    font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif;
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.5px;
@@ -280,7 +280,7 @@
 
 .gallery-cta-buttons a:first-child {
     background: #c9a227;
-    color: #0a1931;
+    color: #1D1B18;
 }
 
 .gallery-cta-buttons a:first-child:hover {
@@ -296,7 +296,7 @@
 .gallery-cta-buttons a:last-child:hover {
     background: #ffffff;
     border-color: #ffffff;
-    color: #0a1931;
+    color: #1D1B18;
 }
 
 
@@ -308,7 +308,7 @@
     align-items: center;
     justify-content: center;
     padding: 30px;
-    background: rgba(5, 12, 24, 0.96);
+    background: rgba(18, 16, 13, 0.96);
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
@@ -363,7 +363,7 @@
 
 #lightbox-title {
     margin: 18px 0 0;
-    font-family: "Inter", sans-serif;
+    font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif;
     font-size: 13px;
     font-weight: 500;
     color: #ffffff;
