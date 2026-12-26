@@ -1,6 +1,6 @@
 /* =========================================================
    HOLINESS PLUMBING — BRAND REFRESH BEHAVIOUR
-   Green header navigation states, seamless infinite review
+   Black header navigation states, seamless infinite review
    slider, services quick-nav highlight and contact form
    WhatsApp handoff. Progressive enhancement — the site
    works fully without JavaScript.
@@ -79,6 +79,36 @@
             }
         });
 
+        function currentActive() {
+            return nav.querySelector("a.is-active, a[aria-current='page']");
+        }
+
+        var strip = document.createElement("span");
+        strip.className = "nav-strip";
+        strip.setAttribute("aria-hidden", "true");
+        strip.style.transition = "none";
+        nav.appendChild(strip);
+        nav.classList.add("has-nav-strip");
+
+        var stripTarget = currentActive();
+
+        function moveStripTo(link) {
+            if (!link) return;
+            stripTarget = link;
+            var inset = 15;
+            strip.style.width = Math.max(0, link.offsetWidth - inset * 2) + "px";
+            strip.style.transform = "translateX(" + (link.offsetLeft + inset) + "px)";
+        }
+
+        moveStripTo(stripTarget);
+        void strip.offsetWidth;
+        strip.style.transition = "";
+        nav.classList.add("nav-strip-ready");
+
+        function restoreStrip() {
+            moveStripTo(currentActive());
+        }
+
         links.forEach(function (link) {
             link.addEventListener("click", function () {
                 links.forEach(function (other) {
@@ -87,8 +117,31 @@
                 });
                 link.classList.add("is-active");
                 link.setAttribute("aria-current", "page");
+                moveStripTo(link);
+            });
+            link.addEventListener("mouseenter", function () {
+                moveStripTo(link);
+            });
+            link.addEventListener("focus", function () {
+                moveStripTo(link);
             });
         });
+
+        nav.addEventListener("mouseleave", restoreStrip);
+        nav.addEventListener("focusout", function (event) {
+            if (!event.relatedTarget || !nav.contains(event.relatedTarget)) {
+                restoreStrip();
+            }
+        });
+
+        function refreshStripPosition() {
+            moveStripTo(stripTarget || currentActive());
+        }
+        window.addEventListener("resize", refreshStripPosition);
+        window.addEventListener("load", refreshStripPosition);
+        if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(refreshStripPosition);
+        }
     }
 
     /* -----------------------------------------------------
