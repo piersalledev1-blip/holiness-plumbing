@@ -140,13 +140,6 @@ figure:hover img {
 
 /* Hero buttons as pills (inspired by codewithemmy.com CTAs) */
 .hero-btn { border-radius: 999px; }
-.hero-btn-primary::after {
-    content: "\2197";
-    display: inline-flex; align-items: center; justify-content: center;
-    width: 22px; height: 22px; margin-left: 10px;
-    border-radius: 50%; background: rgba(255,255,255,.92); color: #1D1B18;
-    font-size: 12px; line-height: 1; vertical-align: middle;
-}
 
 ::selection { background: #128c7e; color: #fff; }
 

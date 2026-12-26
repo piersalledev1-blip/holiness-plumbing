@@ -46,7 +46,7 @@
 .svc-hero h1 {
     max-width: 850px;
     margin: 0 auto 26px;
-    font-family: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
+    font-family: "Archivo", "Segoe UI", Arial, sans-serif;
     font-size: clamp(40px, 6vw, 72px);
     font-weight: 700;
     line-height: 1.08;
@@ -141,7 +141,7 @@
 .svc-intro h2 {
     max-width: 820px;
     margin: 0 auto 24px;
-    font-family: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
+    font-family: "Archivo", "Segoe UI", Arial, sans-serif;
     font-size: clamp(34px, 4.5vw, 52px);
     font-weight: 700;
     line-height: 1.12;
@@ -201,7 +201,7 @@
 
 .svc-group-heading h3 {
     margin: 0 0 10px;
-    font-family: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
+    font-family: "Archivo", "Segoe UI", Arial, sans-serif;
     font-size: clamp(28px, 3vw, 40px);
     font-weight: 700;
     line-height: 1.15;
@@ -260,7 +260,7 @@
 
 .svc-card h4 {
     margin: 0 0 15px;
-    font-family: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
+    font-family: "Archivo", "Segoe UI", Arial, sans-serif;
     font-size: 22px;
     font-weight: 700;
     line-height: 1.25;
@@ -319,7 +319,7 @@
 .svc-gallery-bridge h2 {
     max-width: 700px;
     margin: 0 auto 18px;
-    font-family: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
+    font-family: "Archivo", "Segoe UI", Arial, sans-serif;
     font-size: clamp(32px, 4vw, 48px);
     font-weight: 700;
     line-height: 1.15;
@@ -384,7 +384,7 @@
 
 .svc-final-cta h2 {
     margin: 0 0 18px;
-    font-family: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
+    font-family: "Archivo", "Segoe UI", Arial, sans-serif;
     font-size: clamp(32px, 4vw, 48px);
     font-weight: 700;
     line-height: 1.15;
@@ -621,7 +621,7 @@
 
 .svc-faq h2 {
     margin: 14px 0 14px;
-    font-family: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
+    font-family: "Archivo", "Segoe UI", Arial, sans-serif;
     font-size: 40px;
     line-height: 1.2;
     color: #1D1B18;

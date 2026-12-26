@@ -24,7 +24,7 @@
     --muted: #5F5A50;
     --line: rgba(29, 27, 24, 0.14);
     --line-light: rgba(255, 255, 255, 0.14);
-    --serif: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
+    --serif: "Archivo", "Segoe UI", Arial, sans-serif;
     --sans: "Source Sans 3", "Segoe UI", Arial, sans-serif;
     --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
     --ease-spring: cubic-bezier(0.22, 0.8, 0.26, 1);
@@ -1022,16 +1022,6 @@ body {
     position: relative;
 }
 
-.process-steps::before {
-    content: "";
-    position: absolute;
-    top: 22px;
-    left: 22px;
-    right: 22px;
-    height: 1px;
-    background: linear-gradient(90deg, var(--gold), rgba(212, 175, 55, 0.18));
-}
-
 .process-step { position: relative; }
 
 .process-num {
@@ -1071,7 +1061,6 @@ body {
 @media (max-width: 920px) {
     .process-head { flex-direction: column; align-items: flex-start; gap: 18px; }
     .process-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; }
-    .process-steps::before { display: none; }
     .process-step { padding-left: 0; }
 }
 
@@ -2916,4 +2905,291 @@ html.hp-js-fade.hp-page-leaving body {
     .svc-card p { font-size: 15px; }
     .footer-col a:not(.footer-btn),
     .footer-col li { font-size: 14px; }
+}
+
+
+/* =========================================================
+   TYPOGRAPHY REFRESH + HOMEPAGE DECLUTTER — 2026-12-26
+   Archivo display type with tighter editorial headings.
+   Kicker labels, decorative dashes and arrow glyphs removed.
+========================================================= */
+
+/* Remove repeated kicker headers, eyebrow dashes and arrow glyphs */
+.eyebrow,
+.hero-eyebrow,
+.testimonials-eyebrow,
+.svc-eyebrow,
+.gallery-eyebrow,
+.sp-eyebrow { display: none !important; }
+
+.eyebrow::before,
+.hero-eyebrow::before,
+.testimonials-eyebrow::before,
+.svc-eyebrow::before { content: none !important; display: none !important; }
+
+.explore-list a::after,
+.svc-card a::after,
+.sp-related-grid a::after { content: none !important; display: none !important; }
+
+/* Display headings */
+.hero-content h1 {
+    max-width: 1020px;
+    font-size: clamp(38px, 4.6vw, 64px);
+    font-weight: 800;
+    line-height: 1.03;
+    letter-spacing: -0.028em;
+}
+
+.display-title {
+    font-size: clamp(31px, 3.7vw, 50px);
+    font-weight: 700;
+    line-height: 1.06;
+    letter-spacing: -0.022em;
+}
+
+.hero-subtitle { max-width: 620px; }
+
+.hero-btn {
+    font-size: 14.5px;
+    font-weight: 700;
+    letter-spacing: 0.005em;
+}
+
+/* Trust band */
+.trust-item strong {
+    font-size: 17px;
+    letter-spacing: -0.01em;
+}
+
+/* Work showcase */
+.work-showcase-head h2 {
+    font-size: clamp(32px, 3.8vw, 52px);
+    font-weight: 700;
+    line-height: 1.04;
+    letter-spacing: -0.022em;
+}
+
+.work-showcase .work-title {
+    font-family: var(--serif);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.work-gallery-count {
+    font-family: var(--serif);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+/* Services index */
+.services-heading h2 {
+    font-size: clamp(30px, 3.4vw, 46px);
+    font-weight: 700;
+    line-height: 1.06;
+    letter-spacing: -0.022em;
+}
+
+.service-copy h3 {
+    font-size: clamp(19px, 1.65vw, 23px);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.012em;
+}
+
+.service-copy h3 a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.service-copy h3 a:hover { color: var(--gold-deep); }
+
+.service-desc { max-width: 44ch; }
+
+/* How we work */
+.process-head .display-title {
+    font-size: clamp(30px, 3.4vw, 46px);
+    font-weight: 700;
+    line-height: 1.06;
+    letter-spacing: -0.022em;
+}
+
+.process-num { font-size: 15px; }
+
+.process-step h3 {
+    font-size: clamp(18px, 1.55vw, 22px);
+    font-weight: 700;
+    letter-spacing: -0.012em;
+}
+
+/* Reviews */
+.testimonials-heading h2 {
+    font-size: clamp(32px, 3.8vw, 52px);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.022em;
+}
+
+/* About */
+.about-copy .display-title {
+    font-size: clamp(30px, 3.4vw, 46px);
+    font-weight: 700;
+    line-height: 1.07;
+    letter-spacing: -0.022em;
+}
+
+/* FAQ */
+.faq-head .display-title {
+    font-size: clamp(30px, 3.4vw, 46px);
+    font-weight: 700;
+    line-height: 1.06;
+    letter-spacing: -0.022em;
+}
+
+.faq-item summary {
+    font-size: clamp(17px, 1.45vw, 20px);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+/* Final CTA */
+.final-cta h2 {
+    font-size: clamp(32px, 4.3vw, 56px);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+}
+
+.final-cta-container > .eyebrow { display: none !important; }
+
+/* Tighter homepage rhythm so the page reads faster */
+.work-section-dark,
+.services-section,
+.process-section,
+.testimonials-section,
+.about-editorial,
+.faq-section,
+.final-cta {
+    padding-top: clamp(60px, 6.6vw, 90px);
+    padding-bottom: clamp(60px, 6.6vw, 90px);
+}
+
+/* About and FAQ share a white background: keep one section gap, not two. */
+.about-editorial { padding-bottom: 0; }
+
+/* Reviews CTA stacks cleanly on small screens instead of hugging the edges. */
+@media (max-width: 650px) {
+    .google-review-cta {
+        flex-direction: column;
+        gap: 12px;
+        padding: 0 16px;
+    }
+    .google-review-summary { justify-content: center; }
+}
+
+/* Other page display sizes tuned for the wider Archivo face */
+.svc-hero h1 {
+    font-size: clamp(34px, 4.6vw, 58px);
+    letter-spacing: -0.028em;
+    line-height: 1.06;
+}
+
+.svc-intro h2 {
+    font-size: clamp(30px, 3.6vw, 46px);
+    letter-spacing: -0.022em;
+    line-height: 1.06;
+}
+
+.svc-group-heading h3 {
+    font-size: clamp(24px, 2.5vw, 34px);
+    letter-spacing: -0.018em;
+    line-height: 1.1;
+}
+
+.svc-card h4 { font-size: 20px; letter-spacing: -0.012em; }
+.svc-gallery-bridge h2,
+.svc-final-cta h2 { font-size: clamp(28px, 3.4vw, 42px); letter-spacing: -0.022em; line-height: 1.08; }
+.svc-faq h2 { font-size: 34px; letter-spacing: -0.02em; line-height: 1.08; }
+
+.sp-hero h1 {
+    font-size: clamp(32px, 4.4vw, 54px);
+    letter-spacing: -0.028em;
+    line-height: 1.08;
+}
+
+.sp-section h2 {
+    font-size: clamp(27px, 3.3vw, 40px);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+}
+
+.sp-section h3 { font-size: 21px; letter-spacing: -0.012em; }
+.sp-steps h3,
+.sp-faq-item h3 { font-size: 19px; letter-spacing: -0.012em; }
+.sp-step-num { font-family: var(--serif); font-weight: 700; }
+
+.gallery-hero h1 {
+    font-size: clamp(34px, 4.4vw, 56px);
+    letter-spacing: -0.028em;
+    line-height: 1.06;
+}
+
+.gallery-section-heading h2,
+.gallery-cta h2 {
+    font-size: clamp(29px, 3.4vw, 44px);
+    letter-spacing: -0.022em;
+    line-height: 1.08;
+}
+
+.work-info h3 { font-size: 19px; letter-spacing: -0.012em; }
+#lightbox-title { font-size: 20px; }
+.cc-title { font-size: 20px; letter-spacing: -0.012em; }
+
+.section-heading h2 { font-size: 30px; letter-spacing: -0.02em; }
+.about-content h2 { font-size: clamp(30px, 3.6vw, 46px); letter-spacing: -0.022em; line-height: 1.08; }
+.hours-column h3,
+.service-area-column h3 { font-size: clamp(24px, 2.6vw, 34px); letter-spacing: -0.02em; }
+.final-phone { font-size: clamp(28px, 4vw, 44px); letter-spacing: -0.02em; }
+
+/* Responsive display sizes */
+@media (max-width: 880px) {
+    .hero-content h1 {
+        font-size: clamp(32px, 8.2vw, 44px);
+        line-height: 1.06;
+        letter-spacing: -0.025em;
+    }
+    .hero-subtitle { font-size: 15.5px; line-height: 1.62; }
+}
+
+@media (max-width: 700px) {
+    .display-title,
+    .services-heading h2,
+    .work-showcase-head h2,
+    .testimonials-heading h2,
+    .process-head .display-title,
+    .about-copy .display-title,
+    .faq-head .display-title,
+    .final-cta h2 {
+        font-size: clamp(27px, 6.6vw, 36px);
+        line-height: 1.08;
+        letter-spacing: -0.02em;
+    }
+    .trust-item strong { font-size: 15.5px; }
+    .svc-hero h1,
+    .gallery-hero h1,
+    .sp-hero h1 {
+        font-size: clamp(30px, 8vw, 42px);
+        line-height: 1.08;
+        letter-spacing: -0.024em;
+    }
+    .svc-intro h2,
+    .svc-gallery-bridge h2,
+    .svc-final-cta h2,
+    .svc-faq h2,
+    .sp-section h2,
+    .gallery-section-heading h2,
+    .gallery-cta h2 {
+        font-size: clamp(25px, 6.2vw, 34px);
+        line-height: 1.1;
+    }
 }
